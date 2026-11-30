@@ -1,0 +1,922 @@
+/**
+ * VeloX Subscriptions - Modern Full-Width Admin Design System
+ * Scoped cleanly inside .velox-sub-admin-wrap to deliver a Bootstrap-5-grade SaaS UX
+ * without polluting core WordPress admin styles or loading external CDNs.
+ */
+
+.velox-sub-admin-wrap {
+	--vx-bg: #f1f5f9;
+	--vx-surface: #ffffff;
+	--vx-surface-subtle: #f8fafc;
+	--vx-border: #e2e8f0;
+	--vx-border-strong: #cbd5e1;
+	--vx-text: #0f172a;
+	--vx-text-muted: #64748b;
+	--vx-primary: #1d4ed8;
+	--vx-primary-hover: #1e40af;
+	--vx-primary-soft: #eff6ff;
+	--vx-navy: #0a1f44;
+	--vx-emerald: #16a34a;
+	--vx-emerald-soft: #dcfce7;
+	--vx-amber: #d97706;
+	--vx-amber-soft: #fef3c7;
+	--vx-danger: #dc2626;
+	--vx-danger-soft: #fee2e2;
+	--vx-radius: 12px;
+	--vx-radius-sm: 8px;
+	--vx-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+	--vx-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+
+	max-width: none !important;
+	width: calc(100% - 20px) !important;
+	margin: 18px 20px 32px 2px !important;
+	box-sizing: border-box;
+	color: var(--vx-text);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+.velox-sub-admin-wrap *,
+.velox-sub-admin-wrap *::before,
+.velox-sub-admin-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* ==========================================================================
+   1. Hero Header Bar
+   ========================================================================== */
+.velox-sub-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	background: var(--vx-surface);
+	border: 1px solid var(--vx-border);
+	border-radius: var(--vx-radius);
+	padding: 18px 24px;
+	margin: 0 0 16px 0;
+	box-shadow: var(--vx-shadow);
+}
+
+.velox-sub-header-left {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.velox-sub-header-logo {
+	width: 48px;
+	height: 48px;
+	border-radius: 10px;
+	border: 1px solid var(--vx-border);
+	background: #ffffff;
+	padding: 3px;
+	object-fit: contain;
+	box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+	flex-shrink: 0;
+}
+
+.velox-sub-header-title-wrap {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.velox-sub-header h1 {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-size: 20px !important;
+	font-weight: 700 !important;
+	color: var(--vx-text) !important;
+	line-height: 1.25 !important;
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.velox-sub-header-subtitle {
+	margin: 0;
+	font-size: 13px;
+	color: var(--vx-text-muted);
+	line-height: 1.4;
+}
+
+.velox-sub-header-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.velox-sub-version-pill {
+	display: inline-flex;
+	align-items: center;
+	font-size: 11.5px;
+	font-weight: 600;
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: var(--vx-primary-soft);
+	color: var(--vx-primary);
+	border: 1px solid #bfdbfe;
+	line-height: 1.5;
+}
+
+.velox-sub-pro-badge {
+	background: linear-gradient(135deg, #fef3c7, #fde68a);
+	color: #92400e;
+	border-color: #f59e0b;
+	letter-spacing: 0.4px;
+}
+
+.velox-sub-env-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	background: var(--vx-emerald-soft);
+	color: #166534;
+	border: 1px solid #bbf7d0;
+}
+
+.velox-sub-env-pill.is-staging {
+	background: var(--vx-amber-soft);
+	color: #92400e;
+	border-color: #fde68a;
+}
+
+.velox-sub-env-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: currentColor;
+	display: inline-block;
+}
+
+.velox-sub-pro-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 16px;
+	border-radius: 8px;
+	background: linear-gradient(135deg, #061a52, #0048ba);
+	color: #ffffff;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+	box-shadow: 0 2px 6px rgba(0, 72, 186, 0.25);
+	transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.velox-sub-pro-pill:hover,
+.velox-sub-pro-pill:focus {
+	color: #ffffff;
+	transform: translateY(-1px);
+	box-shadow: 0 4px 10px rgba(0, 72, 186, 0.35);
+}
+
+/* ==========================================================================
+   2. Modern Segmented / Card Tab Navigation
+   ========================================================================== */
+.velox-sub-nav {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+	background: var(--vx-surface);
+	border: 1px solid var(--vx-border);
+	border-radius: var(--vx-radius);
+	padding: 6px;
+	margin: 0 0 20px 0;
+	box-shadow: var(--vx-shadow);
+}
+
+.velox-sub-nav-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 9px 14px;
+	border-radius: var(--vx-radius-sm);
+	font-size: 13px;
+	font-weight: 500;
+	color: #475569;
+	text-decoration: none;
+	border: 1px solid transparent;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.velox-sub-nav-link .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	opacity: 0.82;
+}
+
+.velox-sub-admin-wrap .dashicons,
+.velox-sub-admin-wrap .dashicons::before {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	vertical-align: middle !important;
+	line-height: 1 !important;
+}
+
+.velox-sub-nav-link:hover {
+	background: var(--vx-surface-subtle);
+	color: var(--vx-text);
+}
+
+.velox-sub-nav-link:focus {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+	color: var(--vx-primary);
+}
+
+.velox-sub-nav-link.is-active,
+.velox-sub-nav-link.is-active:hover {
+	background: var(--vx-primary);
+	color: #ffffff;
+	font-weight: 600;
+	box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+}
+
+.velox-sub-nav-link.is-active .dashicons {
+	opacity: 1;
+	color: #ffffff;
+}
+
+/* ==========================================================================
+   3. Responsive Bootstrap-style Grid & KPI Cards
+   ========================================================================== */
+.velox-sub-tab-content {
+	width: 100%;
+}
+
+.velox-sub-kpi-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px;
+	margin: 0 0 20px 0;
+}
+
+.velox-sub-kpi-card {
+	position: relative;
+	background: var(--vx-surface);
+	border: 1px solid var(--vx-border);
+	border-radius: var(--vx-radius);
+	padding: 18px 20px;
+	box-shadow: var(--vx-shadow);
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	overflow: hidden;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.velox-sub-kpi-card::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: var(--vx-primary);
+}
+
+.velox-sub-kpi-card.is-emerald::before { background: var(--vx-emerald); }
+.velox-sub-kpi-card.is-cobalt::before  { background: var(--vx-primary); }
+.velox-sub-kpi-card.is-amber::before   { background: var(--vx-amber); }
+.velox-sub-kpi-card.is-navy::before    { background: var(--vx-navy); }
+
+.velox-sub-kpi-card:hover {
+	transform: translateY(-2px);
+	box-shadow: var(--vx-shadow-md);
+}
+
+.velox-sub-kpi-meta {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.velox-sub-kpi-label {
+	display: block;
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.45px;
+	color: var(--vx-text-muted);
+}
+
+.velox-sub-kpi-value {
+	font-size: 26px;
+	font-weight: 700;
+	color: var(--vx-text);
+	line-height: 1.15;
+	font-variant-numeric: tabular-nums;
+}
+
+.velox-sub-kpi-icon {
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--vx-primary-soft);
+	color: var(--vx-primary);
+	flex-shrink: 0;
+}
+
+.velox-sub-kpi-card.is-emerald .velox-sub-kpi-icon { background: var(--vx-emerald-soft); color: var(--vx-emerald); }
+.velox-sub-kpi-card.is-amber .velox-sub-kpi-icon   { background: var(--vx-amber-soft); color: var(--vx-amber); }
+.velox-sub-kpi-card.is-navy .velox-sub-kpi-icon    { background: #e2e8f0; color: var(--vx-navy); }
+
+.velox-sub-kpi-icon .dashicons {
+	font-size: 20px;
+	width: 20px;
+	height: 20px;
+}
+
+.velox-sub-grid-2 {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+	align-items: start;
+}
+
+.velox-sub-detail-grid {
+	display: grid;
+	grid-template-columns: 1.35fr 1fr;
+	gap: 20px;
+	align-items: start;
+}
+
+/* ==========================================================================
+   4. Cards & Panels
+   ========================================================================== */
+.velox-sub-card,
+.velox-sub-panel {
+	background: var(--vx-surface);
+	border: 1px solid var(--vx-border);
+	border-radius: var(--vx-radius);
+	box-shadow: var(--vx-shadow);
+	padding: 0;
+	margin-top: 0;
+	margin-bottom: 20px;
+	overflow: hidden;
+}
+
+.velox-sub-panel-body {
+	padding: 22px 24px;
+}
+
+.velox-sub-panel:not(:has(.velox-sub-card-header)):not(:has(.velox-sub-panel-body)) {
+	padding: 22px 24px;
+}
+
+.velox-sub-card-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	padding: 16px 24px;
+	border-bottom: 1px solid var(--vx-border);
+	background: var(--vx-surface-subtle);
+}
+
+.velox-sub-card-header h2,
+.velox-sub-card-header h3 {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-size: 15px !important;
+	font-weight: 700 !important;
+	color: var(--vx-text) !important;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.velox-sub-card-sub {
+	margin: 2px 0 0 0;
+	font-size: 12.5px;
+	color: var(--vx-text-muted);
+}
+
+.velox-sub-count-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 9px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	background: #e2e8f0;
+	color: #334155;
+}
+
+.velox-sub-card-footer {
+	padding: 14px 24px;
+	border-top: 1px solid var(--vx-border);
+	background: var(--vx-surface-subtle);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.velox-sub-card-footer p.submit {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+/* ==========================================================================
+   5. Filter Toolbar & Inputs (Bootstrap Form Controls)
+   ========================================================================== */
+.velox-sub-filter-bar {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	margin: 0;
+}
+
+.velox-sub-admin-wrap input[type="text"],
+.velox-sub-admin-wrap input[type="number"],
+.velox-sub-admin-wrap input[type="search"],
+.velox-sub-admin-wrap input[type="email"],
+.velox-sub-admin-wrap select,
+.velox-sub-admin-wrap textarea {
+	border: 1px solid var(--vx-border-strong) !important;
+	border-radius: var(--vx-radius-sm) !important;
+	padding: 7px 12px !important;
+	font-size: 13.5px !important;
+	line-height: 1.45 !important;
+	color: var(--vx-text) !important;
+	background-color: #ffffff !important;
+	min-height: 36px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.velox-sub-admin-wrap select {
+	-webkit-appearance: none !important;
+	-moz-appearance: none !important;
+	appearance: none !important;
+	background-color: #ffffff !important;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M6 8l4 4 4-4' stroke='%23475569' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+	background-repeat: no-repeat !important;
+	background-position: right 10px center !important;
+	background-size: 16px 16px !important;
+	padding-right: 36px !important;
+	cursor: pointer;
+}
+
+.velox-sub-admin-wrap select::-ms-expand {
+	display: none;
+}
+
+.velox-sub-admin-wrap input[type="text"]:focus,
+.velox-sub-admin-wrap input[type="number"]:focus,
+.velox-sub-admin-wrap input[type="search"]:focus,
+.velox-sub-admin-wrap select:focus,
+.velox-sub-admin-wrap textarea:focus {
+	outline: none !important;
+	border-color: var(--vx-primary) !important;
+	box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16) !important;
+}
+
+.velox-sub-search-input {
+	min-width: 240px;
+}
+
+/* Buttons */
+.velox-sub-admin-wrap .velox-sub-btn,
+.velox-sub-admin-wrap .button,
+.velox-sub-admin-wrap .button-primary,
+.velox-sub-admin-wrap .button-secondary {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 7px !important;
+	border-radius: var(--vx-radius-sm) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	padding: 7px 15px !important;
+	min-height: 36px !important;
+	height: auto !important;
+	line-height: 1.25 !important;
+	vertical-align: middle !important;
+	cursor: pointer !important;
+	text-decoration: none !important;
+	white-space: nowrap;
+	transition: all 0.15s ease !important;
+}
+
+.velox-sub-admin-wrap .button .dashicons,
+.velox-sub-admin-wrap .velox-sub-btn .dashicons,
+.velox-sub-admin-wrap .velox-sub-pro-pill .dashicons,
+.velox-sub-admin-wrap .velox-sub-nav-link .dashicons,
+.velox-sub-admin-wrap .velox-sub-back-link .dashicons {
+	width: 16px !important;
+	height: 16px !important;
+	font-size: 16px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	flex-shrink: 0;
+}
+
+.velox-sub-admin-wrap .button-primary,
+.velox-sub-btn-primary {
+	background: var(--vx-primary) !important;
+	border: 1px solid var(--vx-primary) !important;
+	color: #ffffff !important;
+	box-shadow: 0 1px 2px rgba(29, 78, 216, 0.25) !important;
+}
+
+.velox-sub-admin-wrap .button-primary:hover,
+.velox-sub-btn-primary:hover {
+	background: var(--vx-primary-hover) !important;
+	border-color: var(--vx-primary-hover) !important;
+	color: #ffffff !important;
+}
+
+.velox-sub-btn-outline,
+.velox-sub-admin-wrap .button:not(.button-primary) {
+	background: #ffffff !important;
+	border: 1px solid var(--vx-border-strong) !important;
+	color: #334155 !important;
+	font-weight: 500 !important;
+}
+
+.velox-sub-btn-outline:hover,
+.velox-sub-admin-wrap .button:not(.button-primary):hover {
+	background: var(--vx-surface-subtle) !important;
+	border-color: #94a3b8 !important;
+	color: var(--vx-text) !important;
+}
+
+.velox-sub-btn-danger {
+	color: var(--vx-danger) !important;
+	border-color: #fecaca !important;
+}
+
+.velox-sub-btn-danger:hover {
+	background: var(--vx-danger-soft) !important;
+	border-color: #fca5a5 !important;
+}
+
+/* ==========================================================================
+   6. SaaS Data Tables & Empty States
+   ========================================================================== */
+.velox-sub-table-wrap {
+	width: 100%;
+	overflow-x: auto;
+}
+
+.velox-sub-table {
+	width: 100%;
+	border-collapse: collapse;
+	border: none !important;
+	box-shadow: none !important;
+	background: #ffffff;
+}
+
+.velox-sub-table thead th {
+	background: var(--vx-surface-subtle);
+	border-bottom: 1px solid var(--vx-border);
+	padding: 12px 18px;
+	font-size: 11.5px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: var(--vx-text-muted);
+	text-align: left;
+}
+
+.velox-sub-table tbody td {
+	padding: 14px 18px;
+	border-bottom: 1px solid #f1f5f9;
+	font-size: 13.5px;
+	color: #1e293b;
+	vertical-align: middle;
+}
+
+.velox-sub-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.velox-sub-table tbody tr:hover td {
+	background: #f8fafc;
+}
+
+.velox-sub-empty-state {
+	padding: 48px 24px;
+	text-align: center;
+	max-width: 520px;
+	margin: 0 auto;
+}
+
+.velox-sub-empty-icon {
+	width: 52px;
+	height: 52px;
+	border-radius: 14px;
+	background: var(--vx-primary-soft);
+	color: var(--vx-primary);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 14px;
+}
+
+.velox-sub-empty-icon .dashicons {
+	font-size: 26px;
+	width: 26px;
+	height: 26px;
+}
+
+.velox-sub-empty-state h3 {
+	margin: 0 0 6px 0 !important;
+	font-size: 16px !important;
+	font-weight: 700 !important;
+	color: var(--vx-text) !important;
+}
+
+.velox-sub-empty-state p {
+	margin: 0 0 18px 0;
+	font-size: 13.5px;
+	color: var(--vx-text-muted);
+	line-height: 1.5;
+}
+
+.velox-sub-empty-actions {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   7. Status Badges
+   ========================================================================== */
+.velox-sub-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	background: #f1f5f9;
+	color: #334155;
+	line-height: 1.4;
+}
+
+.velox-sub-badge::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.velox-sub-status-active {
+	background: var(--vx-emerald-soft);
+	color: #166534;
+}
+
+.velox-sub-status-trial {
+	background: #dbeafe;
+	color: #1e40af;
+}
+
+.velox-sub-status-paused,
+.velox-sub-status-on-hold {
+	background: var(--vx-amber-soft);
+	color: #92400e;
+}
+
+.velox-sub-status-cancelled,
+.velox-sub-status-expired {
+	background: var(--vx-danger-soft);
+	color: #991b1b;
+}
+
+/* ==========================================================================
+   8. Modern Form Rows & CSS Toggle Switches
+   ========================================================================== */
+.velox-sub-field-list {
+	display: flex;
+	flex-direction: column;
+}
+
+.velox-sub-field-row {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 16px 24px;
+	border-bottom: 1px solid #f1f5f9;
+}
+
+.velox-sub-field-row:last-child {
+	border-bottom: none;
+}
+
+.velox-sub-field-info {
+	flex: 1 1 auto;
+}
+
+.velox-sub-field-label {
+	display: block;
+	font-size: 13.5px;
+	font-weight: 600;
+	color: var(--vx-text);
+	margin-bottom: 2px;
+}
+
+.velox-sub-field-desc {
+	margin: 0;
+	font-size: 12.5px;
+	color: var(--vx-text-muted);
+	line-height: 1.45;
+}
+
+.velox-sub-field-control {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.velox-sub-field-stack {
+	padding: 16px 24px;
+	border-bottom: 1px solid #f1f5f9;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.velox-sub-field-stack:last-child {
+	border-bottom: none;
+}
+
+.velox-sub-field-stack input[type="text"],
+.velox-sub-field-stack input[type="number"],
+.velox-sub-field-stack select {
+	width: 100%;
+	max-width: 100%;
+}
+
+/* Pure CSS Bootstrap-5 Toggle Switch */
+.velox-sub-switch {
+	position: relative;
+	display: inline-block;
+	width: 44px;
+	height: 24px;
+	flex-shrink: 0;
+}
+
+.velox-sub-switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+	position: absolute;
+}
+
+.velox-sub-switch-track {
+	position: absolute;
+	cursor: pointer;
+	inset: 0;
+	background-color: #cbd5e1;
+	border-radius: 999px;
+	transition: background-color 0.18s ease;
+}
+
+.velox-sub-switch-track::before {
+	content: "";
+	position: absolute;
+	height: 18px;
+	width: 18px;
+	left: 3px;
+	bottom: 3px;
+	background-color: #ffffff;
+	border-radius: 50%;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+	transition: transform 0.18s ease;
+}
+
+.velox-sub-switch input:checked + .velox-sub-switch-track {
+	background-color: var(--vx-primary);
+}
+
+.velox-sub-switch input:checked + .velox-sub-switch-track::before {
+	transform: translateX(20px);
+}
+
+.velox-sub-switch input:focus-visible + .velox-sub-switch-track {
+	box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
+}
+
+/* ==========================================================================
+   9. Detail View, Code Simulator & Timeline
+   ========================================================================== */
+.velox-sub-back-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--vx-primary);
+	text-decoration: none;
+	margin-bottom: 14px;
+}
+
+.velox-sub-admin-ops {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin: 14px 0 20px 0;
+}
+
+.velox-sub-sim-box {
+	background: #0f172a;
+	color: #e2e8f0;
+	padding: 16px;
+	border-radius: 8px;
+	overflow: auto;
+	font-size: 12px;
+	line-height: 1.55;
+	margin: 0;
+}
+
+.velox-sub-timeline {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.velox-sub-timeline li {
+	position: relative;
+	padding: 0 0 16px 20px;
+	border-left: 2px solid var(--vx-border);
+	margin-left: 6px;
+	font-size: 13px;
+}
+
+.velox-sub-timeline li::before {
+	content: "";
+	position: absolute;
+	left: -6px;
+	top: 4px;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--vx-primary);
+	border: 2px solid #ffffff;
+}
+
+.velox-sub-timeline li:last-child {
+	padding-bottom: 0;
+	border-left-color: transparent;
+}
+
+.velox-sub-ev-time {
+	display: block;
+	color: var(--vx-text-muted);
+	font-size: 11.5px;
+	margin-bottom: 2px;
+}
+
+/* ==========================================================================
+   10. Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1200px) {
+	.velox-sub-kpi-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.velox-sub-grid-2,
+	.velox-sub-detail-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 680px) {
+	.velox-sub-admin-wrap {
+		width: calc(100% - 10px) !important;
+		margin: 12px 10px 24px 0 !important;
+	}
+	.velox-sub-kpi-grid {
+		grid-template-columns: 1fr;
+	}
+	.velox-sub-field-row {
+		flex-direction: column;
+		align-items: stretch;
+	}
+}

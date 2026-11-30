@@ -1,0 +1,2 @@
+GNU GENERAL PUBLIC LICENSE Version 2 or later.
+See https://www.gnu.org/licenses/gpl-2.0.html for full license text.

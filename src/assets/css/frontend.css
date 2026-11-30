@@ -1,0 +1,96 @@
+.velox-sub-badge {
+	display: inline-block;
+	padding: 3px 9px;
+	border-radius: 4px;
+	font-size: 12px;
+	font-weight: 600;
+	background: #f1f5f9;
+	color: #334155;
+}
+
+.velox-sub-status-active {
+	background: #dcfce7;
+	color: #166534;
+}
+
+.velox-sub-status-trial {
+	background: #dbeafe;
+	color: #1e40af;
+}
+
+.velox-sub-status-paused,
+.velox-sub-status-on-hold {
+	background: #fef3c7;
+	color: #92400e;
+}
+
+.velox-sub-status-cancelled,
+.velox-sub-status-expired {
+	background: #fee2e2;
+	color: #991b1b;
+}
+
+.velox-sub-actions-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 16px 0;
+}
+
+.velox-sub-cancel-box {
+	margin-top: 20px;
+	padding: 16px;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+	background: #f8fafc;
+}
+
+.velox-sub-danger-btn {
+	background: #dc2626 !important;
+	color: #ffffff !important;
+	border-color: #b91c1c !important;
+}
+
+.velox-sub-plans-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+	gap: 20px;
+	margin: 24px 0;
+}
+
+.velox-sub-plan-card {
+	border: 1px solid #e2e8f0;
+	border-top: 4px solid var(--velox-sub-accent, #2563eb);
+	border-radius: 10px;
+	padding: 22px;
+	background: #ffffff;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.velox-sub-plan-title {
+	margin: 0 0 8px;
+}
+
+.velox-sub-plan-price {
+	font-size: 20px;
+	font-weight: 700;
+	margin-bottom: 10px;
+}
+
+.velox-sub-plan-trial {
+	display: inline-block;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--velox-sub-accent, #2563eb);
+	margin: 0 0 10px;
+}
+
+.velox-sub-plan-cta {
+	background: var(--velox-sub-accent, #2563eb) !important;
+	color: #ffffff !important;
+	text-align: center;
+	border-radius: 6px !important;
+}
+

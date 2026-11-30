@@ -1,0 +1,23 @@
+# Composer
+vendor/
+composer.lock
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# IDE & Editor
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Testing & Build Artifacts
+tests/_output/
+*.log
+*.zip
+build/
+node_modules/
