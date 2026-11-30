@@ -14,7 +14,7 @@
  * Domain Path:          /languages
  * Requires Plugins:     woocommerce
  * WC requires at least: 7.5
- * WC tested up to:      9.8
+ * WC tested up to:      11.3
  *
  * @package VeloX\Subscriptions
  */

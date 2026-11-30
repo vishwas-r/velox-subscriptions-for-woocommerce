@@ -1,0 +1,1216 @@
+# Copyright (C) 2026 Vishwas R
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: VeloX - Subscriptions for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/velox-subscriptions-for-woocommerce\n"
+"POT-Creation-Date: 2026-11-30T06:30:34+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Generator: VeloX PHP Tokenizer\n"
+"X-Domain: velox-subscriptions-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+#: velox-subscriptions-for-woocommerce.php
+msgid "VeloX - Subscriptions for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: velox-subscriptions-for-woocommerce.php
+msgid "https://veloxsoft.net/products/subscriptions/"
+msgstr ""
+
+#. Description of the plugin
+#: velox-subscriptions-for-woocommerce.php
+msgid "Modern, high-performance recurring billing and subscription management for WooCommerce. Supports simple and variable subscriptions, trials, mixed carts, customer self-service, HPOS, and Checkout Blocks."
+msgstr ""
+
+#. Author of the plugin
+#: velox-subscriptions-for-woocommerce.php
+msgid "Vishwas R"
+msgstr ""
+
+#. Author URI of the plugin
+#: velox-subscriptions-for-woocommerce.php
+msgid "https://vishwas.me/"
+msgstr ""
+
+#: Admin/AdminMenu.php:78
+#: Admin/AdminMenu.php:79
+#: Admin/AdminMenu.php:287
+#: Admin/AdminMenu.php:290
+#: Customer/PrivacyHandler.php:46
+#: Customer/PrivacyHandler.php:60
+msgid "VeloX Subscriptions"
+msgstr ""
+
+#: Admin/AdminMenu.php:120
+#: Admin/AdminMenu.php:258
+#: Customer/MyAccountEndpoints.php:98
+#: Customer/MyAccountEndpoints.php:102
+#: Customer/PrivacyHandler.php:89
+msgid "Subscriptions"
+msgstr ""
+
+#: Admin/AdminMenu.php:133
+msgid "Unauthorized."
+msgstr ""
+
+#: Admin/AdminMenu.php:186
+msgid "Subscription schedule/details updated by admin."
+msgstr ""
+
+#: Admin/AdminMenu.php:203
+msgid "Paused by store admin."
+msgstr ""
+
+#: Admin/AdminMenu.php:210
+msgid "Resumed by store admin."
+msgstr ""
+
+#: Admin/AdminMenu.php:217
+msgid "Cancelled by store admin."
+msgstr ""
+
+#: Admin/AdminMenu.php:259
+msgid "Health & Simulator"
+msgstr ""
+
+#: Admin/AdminMenu.php:260
+msgid "Migration Tools"
+msgstr ""
+
+#: Admin/AdminMenu.php:261
+msgid "Settings"
+msgstr ""
+
+#: Admin/AdminMenu.php:293
+msgid "PRO"
+msgstr ""
+
+#: Admin/AdminMenu.php:295
+msgid "Free Core"
+msgstr ""
+
+#: Admin/AdminMenu.php:299
+msgid "Recurring billing engine, customer lifecycle management, Action Scheduler renewals & HPOS analytics."
+msgstr ""
+
+#: Admin/AdminMenu.php:306
+msgid "Staging Guard Active"
+msgstr ""
+
+#: Admin/AdminMenu.php:306
+msgid "Live Billing Engine"
+msgstr ""
+
+#: Admin/AdminMenu.php:311
+msgid "Create Subscription"
+msgstr ""
+
+#: Admin/AdminMenu.php:315
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: Admin/AdminMenu.php:321
+msgid "VeloX Subscriptions navigation"
+msgstr ""
+
+#: Admin/AdminMenu.php:365
+msgid "Settings saved."
+msgstr ""
+
+#: Admin/AdminMenu.php:367
+msgid "Subscription updated."
+msgstr ""
+
+#. translators: 1: imported count, 2: skipped count
+#: Admin/AdminMenu.php:374
+#, php-format
+msgid "Import finished: %1$d imported, %2$d skipped."
+msgstr ""
+
+#. translators: %d: converted products count
+#: Admin/AdminMenu.php:384
+#, php-format
+msgid "Converted %d legacy subscription products."
+msgstr ""
+
+#: Admin/AdminMenu.php:425
+#: Admin/AdminMenu.php:779
+#: Domain/SubscriptionStatus.php:141
+msgid "Active"
+msgstr ""
+
+#: Admin/AdminMenu.php:432
+#: Domain/SubscriptionStatus.php:140
+msgid "Trialing"
+msgstr ""
+
+#: Admin/AdminMenu.php:439
+msgid "On Hold / Paused"
+msgstr ""
+
+#: Admin/AdminMenu.php:446
+msgid "Est. MRR"
+msgstr ""
+
+#: Admin/AdminMenu.php:457
+msgid "Subscriptions Directory"
+msgstr ""
+
+#: Admin/AdminMenu.php:460
+msgid "Search, inspect billing schedules, or manage renewal lifecycles."
+msgstr ""
+
+#: Admin/AdminMenu.php:464
+msgid "Filter by status"
+msgstr ""
+
+#: Admin/AdminMenu.php:465
+msgid "All statuses"
+msgstr ""
+
+#: Admin/AdminMenu.php:472
+msgid "Search ID, order ID, gateway..."
+msgstr ""
+
+#: Admin/AdminMenu.php:473
+msgid "Filter"
+msgstr ""
+
+#: Admin/AdminMenu.php:476
+msgid "Reset"
+msgstr ""
+
+#: Admin/AdminMenu.php:486
+msgid "ID"
+msgstr ""
+
+#: Admin/AdminMenu.php:487
+#: Admin/AdminMenu.php:638
+#: Customer/MyAccountEndpoints.php:126
+#: Customer/MyAccountEndpoints.php:148
+#: Customer/PrivacyHandler.php:97
+msgid "Status"
+msgstr ""
+
+#: Admin/AdminMenu.php:488
+msgid "Items"
+msgstr ""
+
+#: Admin/AdminMenu.php:489
+#: Admin/AdminMenu.php:652
+#: Customer/PrivacyHandler.php:101
+msgid "Recurring Total"
+msgstr ""
+
+#: Admin/AdminMenu.php:490
+msgid "Next Billing (Local)"
+msgstr ""
+
+#: Admin/AdminMenu.php:491
+msgid "Gateway"
+msgstr ""
+
+#: Admin/AdminMenu.php:500
+msgid "No subscriptions found"
+msgstr ""
+
+#: Admin/AdminMenu.php:501
+msgid "Once customers subscribe to a recurring product—or you import or manually create one—subscriptions will appear here with live renewal schedules."
+msgstr ""
+
+#: Admin/AdminMenu.php:504
+msgid "Create Subscription Product"
+msgstr ""
+
+#: Admin/AdminMenu.php:508
+msgid "Manual Subscription Builder"
+msgstr ""
+
+#: Admin/AdminMenu.php:512
+msgid "Import Legacy Plans"
+msgstr ""
+
+#. translators: 1: current page, 2: total pages
+#: Admin/AdminMenu.php:546
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: Admin/AdminMenu.php:555
+msgid "Previous"
+msgstr ""
+
+#: Admin/AdminMenu.php:558
+msgid "Next"
+msgstr ""
+
+#: Admin/AdminMenu.php:575
+#: Api/RestSubscriptionsController.php:150
+#: Api/RestSubscriptionsController.php:165
+#: Customer/MyAccountEndpoints.php:183
+msgid "Subscription not found."
+msgstr ""
+
+#: Admin/AdminMenu.php:584
+msgid "Back to Subscriptions"
+msgstr ""
+
+#. translators: 1: customer ID, 2: parent order ID, 3: completed cycles
+#: Admin/AdminMenu.php:601
+#, php-format
+msgid "Customer #%1$d · Parent Order #%2$d · %3$d Completed Cycles"
+msgstr ""
+
+#: Admin/AdminMenu.php:618
+msgid "Pause"
+msgstr ""
+
+#: Admin/AdminMenu.php:621
+msgid "Resume"
+msgstr ""
+
+#: Admin/AdminMenu.php:624
+msgid "Cancel"
+msgstr ""
+
+#: Admin/AdminMenu.php:626
+msgid "Process Renewal Now"
+msgstr ""
+
+#: Admin/AdminMenu.php:661
+msgid "Billing Cadence"
+msgstr ""
+
+#: Admin/AdminMenu.php:676
+msgid "Next Billing (UTC)"
+msgstr ""
+
+#: Admin/AdminMenu.php:684
+msgid "Expiration (UTC)"
+msgstr ""
+
+#: Admin/AdminMenu.php:693
+msgid "Manual Renewals Only"
+msgstr ""
+
+#: Admin/AdminMenu.php:694
+msgid "Send renewal invoice link instead of auto-charging stored tokens."
+msgstr ""
+
+#: Admin/AdminMenu.php:702
+msgid "Save Subscription Changes"
+msgstr ""
+
+#: Admin/AdminMenu.php:709
+msgid "Dry-Run Next Renewal Preview"
+msgstr ""
+
+#: Admin/AdminMenu.php:719
+msgid "Event Timeline"
+msgstr ""
+
+#: Admin/AdminMenu.php:724
+msgid "No events logged yet."
+msgstr ""
+
+#: Admin/AdminMenu.php:752
+msgid "Store & Scheduler Diagnostics"
+msgstr ""
+
+#: Admin/AdminMenu.php:753
+msgid "Live infrastructure verification for HPOS, Action Scheduler queues, and clone protection."
+msgstr ""
+
+#: Admin/AdminMenu.php:760
+msgid "Action Scheduler Available"
+msgstr ""
+
+#: Admin/AdminMenu.php:763
+msgid "Healthy & Ready"
+msgstr ""
+
+#: Admin/AdminMenu.php:763
+msgid "Missing"
+msgstr ""
+
+#: Admin/AdminMenu.php:768
+msgid "WooCommerce HPOS Storage"
+msgstr ""
+
+#: Admin/AdminMenu.php:771
+msgid "HPOS Enabled"
+msgstr ""
+
+#: Admin/AdminMenu.php:771
+msgid "Legacy CPT Compatible"
+msgstr ""
+
+#: Admin/AdminMenu.php:776
+msgid "WP-Cron Mode"
+msgstr ""
+
+#: Admin/AdminMenu.php:779
+msgid "DISABLE_WP_CRON = true (Ensure server cron runs)"
+msgstr ""
+
+#: Admin/AdminMenu.php:784
+msgid "Staging Double-Charge Guard"
+msgstr ""
+
+#: Admin/AdminMenu.php:787
+msgid "Staging Mode Active (Auto-charges paused)"
+msgstr ""
+
+#: Admin/AdminMenu.php:787
+msgid "Live Mode"
+msgstr ""
+
+#: Admin/AdminMenu.php:792
+msgid "Overdue Renewals (>15 min past due)"
+msgstr ""
+
+#: Admin/AdminMenu.php:811
+#: Admin/AdminMenu.php:821
+msgid "Import YITH Subscriptions"
+msgstr ""
+
+#: Admin/AdminMenu.php:812
+msgid "Safe, non-destructive customer subscription records import."
+msgstr ""
+
+#: Admin/AdminMenu.php:814
+msgid "Read-Only Source"
+msgstr ""
+
+#: Admin/AdminMenu.php:817
+msgid "Copies existing YITH WooCommerce Subscription records, next billing timestamps, and statuses into VeloX custom HPOS-ready tables without deleting or modifying your original YITH rows."
+msgstr ""
+
+#: Admin/AdminMenu.php:829
+msgid "Convert Legacy Product Plans"
+msgstr ""
+
+#: Admin/AdminMenu.php:830
+msgid "Migrate YITH & WP Swings product schedules in 1 click."
+msgstr ""
+
+#: Admin/AdminMenu.php:832
+msgid "Batch Converter"
+msgstr ""
+
+#: Admin/AdminMenu.php:835
+msgid "Maps billing periods, intervals, trials, and sign-up fees from YITH or WP Swings product metadata onto native VeloX subscription fields."
+msgstr ""
+
+#: Admin/AdminMenu.php:839
+msgid "Convert Legacy Subscription Products"
+msgstr ""
+
+#: Admin/AdminMenu.php:889
+msgid "Billing & Customer Self-Service"
+msgstr ""
+
+#: Admin/AdminMenu.php:890
+msgid "Control renewal modes and My Account subscriber actions."
+msgstr ""
+
+#: Admin/AdminMenu.php:897
+msgid "Allow Manual Renewals"
+msgstr ""
+
+#: Admin/AdminMenu.php:898
+msgid "Allow checkout via BACS, COD, or offline gateways with email invoice pay-links."
+msgstr ""
+
+#: Admin/AdminMenu.php:903
+msgid "Customer Pause & Resume"
+msgstr ""
+
+#: Admin/AdminMenu.php:904
+msgid "Let customers pause and reactivate active subscriptions from My Account."
+msgstr ""
+
+#: Admin/AdminMenu.php:909
+msgid "Customer Cancellation"
+msgstr ""
+
+#: Admin/AdminMenu.php:910
+msgid "Allow self-service subscription cancellations from the customer portal."
+msgstr ""
+
+#: Admin/AdminMenu.php:916
+msgid "Max Customer Pauses"
+msgstr ""
+
+#: Admin/AdminMenu.php:917
+msgid "Set 0 for unlimited customer pauses."
+msgstr ""
+
+#: Admin/AdminMenu.php:925
+msgid "Auto-Resume After Days"
+msgstr ""
+
+#: Admin/AdminMenu.php:926
+msgid "Automatically resume paused plans after N days (0 = manual resume)."
+msgstr ""
+
+#: Admin/AdminMenu.php:938
+msgid "Storefront, Stock & Watchdog"
+msgstr ""
+
+#: Admin/AdminMenu.php:939
+msgid "Inventory handling, CTA copy, queue recovery & uninstall behavior."
+msgstr ""
+
+#: Admin/AdminMenu.php:944
+msgid "Subscribe Button Text"
+msgstr ""
+
+#: Admin/AdminMenu.php:945
+#: Products/SimpleSubscriptionProduct.php:66
+msgid "Subscribe now"
+msgstr ""
+
+#: Admin/AdminMenu.php:946
+msgid "Customizes the Add to Cart label on subscription product pages."
+msgstr ""
+
+#: Admin/AdminMenu.php:951
+msgid "Reduce Product Stock on Renewals"
+msgstr ""
+
+#: Admin/AdminMenu.php:952
+msgid "Enable only for physical inventory items where every renewal ships stock."
+msgstr ""
+
+#: Admin/AdminMenu.php:957
+msgid "Auto-Repair Overdue Renewals"
+msgstr ""
+
+#: Admin/AdminMenu.php:958
+msgid "Automatically process up to 10 overdue subscriptions per hourly watchdog run."
+msgstr ""
+
+#: Admin/AdminMenu.php:963
+msgid "Delete Data on Uninstall"
+msgstr ""
+
+#: Admin/AdminMenu.php:964
+msgid "Remove VeloX custom tables and options when the plugin is deleted."
+msgstr ""
+
+#: Admin/AdminMenu.php:974
+msgid "Changes take effect immediately across checkout and Action Scheduler renewals."
+msgstr ""
+
+#: Admin/AdminMenu.php:975
+msgid "Save Settings"
+msgstr ""
+
+#: Admin/MigrationImporter.php:98
+msgid "Imported Subscription"
+msgstr ""
+
+#. translators: %d: legacy post ID
+#: Admin/MigrationImporter.php:113
+#, php-format
+msgid "Imported from YITH subscription #%d."
+msgstr ""
+
+#: Api/RestSubscriptionsController.php:175
+msgid "Paused via REST API."
+msgstr ""
+
+#: Api/RestSubscriptionsController.php:182
+msgid "Resumed via REST API."
+msgstr ""
+
+#: Api/RestSubscriptionsController.php:189
+msgid "Cancelled via REST API."
+msgstr ""
+
+#: Api/RestSubscriptionsController.php:195
+msgid "Next renewal cycle skipped via REST API."
+msgstr ""
+
+#: Api/RestSubscriptionsController.php:197
+msgid "Invalid subscription transition."
+msgstr ""
+
+#: Api/WebhookManager.php:95
+msgid "VeloX Subscription activated"
+msgstr ""
+
+#: Api/WebhookManager.php:96
+msgid "VeloX Subscription renewed"
+msgstr ""
+
+#: Api/WebhookManager.php:97
+msgid "VeloX Subscription payment failed"
+msgstr ""
+
+#: Api/WebhookManager.php:98
+msgid "VeloX Subscription cancelled"
+msgstr ""
+
+#: Api/WebhookManager.php:99
+msgid "VeloX Subscription expired"
+msgstr ""
+
+#: Blocks/PlanPricingBlock.php:38
+msgid "VeloX Subscription Plans"
+msgstr ""
+
+#. translators: 1: trial length, 2: trial unit
+#: Blocks/PlanPricingBlock.php:138
+#, php-format
+msgid "Includes %1$d-%2$s free trial"
+msgstr ""
+
+#: Cart/BlocksIntegration.php:107
+msgid "Whether the cart contains recurring subscription items."
+msgstr ""
+
+#: Cart/BlocksIntegration.php:112
+msgid "Grouped recurring billing schedules in the cart."
+msgstr ""
+
+#: Cart/CartEngine.php:73
+msgid "You already have an active subscription for this product (limit 1 per customer)."
+msgstr ""
+
+#: Cart/CartEngine.php:245
+msgid "Includes free trial"
+msgstr ""
+
+#: Cart/CartEngine.php:267
+#: Cart/CartEngine.php:268
+#: Customer/MyAccountEndpoints.php:235
+msgid "Recurring total"
+msgstr ""
+
+#. translators: %s: formatted next renewal date
+#: Cart/CartEngine.php:277
+#, php-format
+msgid "Next billing: %s"
+msgstr ""
+
+#: Cart/CouponManager.php:52
+msgid "VeloX Subscription Scope"
+msgstr ""
+
+#: Cart/CouponManager.php:55
+msgid "Standard WooCommerce behavior"
+msgstr ""
+
+#: Cart/CouponManager.php:56
+msgid "Subscriptions only (initial + recurring)"
+msgstr ""
+
+#: Cart/CouponManager.php:57
+msgid "Initial / Sign-up payment only"
+msgstr ""
+
+#: Cart/CouponManager.php:58
+msgid "Recurring renewals (optional cycle limit)"
+msgstr ""
+
+#: Cart/CouponManager.php:65
+msgid "Limit recurring cycles (0 = unlimited)"
+msgstr ""
+
+#: Cart/CouponManager.php:73
+msgid "Apply recurring discount for up to N renewal cycles (e.g., 3 for first 3 months)."
+msgstr ""
+
+#: Cart/CouponManager.php:218
+msgid "Limited recurring coupon cycle count completed; regular recurring price restored."
+msgstr ""
+
+#. translators: %s: parent order number
+#: Checkout/OrderLifecycle.php:207
+#, php-format
+msgid "Subscription created from Order #%s."
+msgstr ""
+
+#. translators: %s: status label
+#: Checkout/OrderLifecycle.php:274
+#, php-format
+msgid "Subscription activated with status: %s."
+msgstr ""
+
+#. translators: %s: renewal order number
+#: Checkout/OrderLifecycle.php:329
+#, php-format
+msgid "Customer paid renewal Order #%s."
+msgstr ""
+
+#: Checkout/OrderLifecycle.php:373
+msgid "Pending subscription cancelled because parent order was cancelled."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:118
+msgid "You have no subscriptions yet."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:125
+#: Customer/MyAccountEndpoints.php:143
+msgid "Subscription"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:127
+#: Customer/MyAccountEndpoints.php:153
+msgid "Next Billing"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:128
+#: Customer/MyAccountEndpoints.php:156
+msgid "Total"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:129
+#: Customer/MyAccountEndpoints.php:160
+msgid "Actions"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:162
+msgid "Manage"
+msgstr ""
+
+#. translators: 1: subscription ID, 2: status label
+#: Customer/MyAccountEndpoints.php:198
+#, php-format
+msgid "Subscription #%1$d (%2$s)"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:209
+msgid "Recurring amount"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:216
+msgid "Payment method"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:222
+msgid "Next billing date"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:229
+msgid "Subscription items"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:233
+msgid "Product"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:234
+msgid "Quantity"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:255
+msgid "Pause subscription"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:264
+msgid "Resume subscription"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:273
+msgid "Renew now"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:282
+msgid "Skip next renewal"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:291
+msgid "Resubscribe (no sign-up fee)"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:308
+msgid "Update payment method"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:316
+msgid "Save payment method"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:328
+msgid "Update shipping & billing address"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:330
+msgid "Street address"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:331
+msgid "City"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:332
+msgid "Postal code"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:337
+msgid "Apply address update to all my active subscriptions"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:340
+msgid "Update address"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:349
+msgid "Cancel subscription"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:351
+msgid "Help us improve — why are you cancelling?"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:353
+msgid "Too expensive"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:354
+msgid "No longer needed"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:355
+msgid "Switching to another product"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:356
+msgid "Only need a temporary break"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:357
+msgid "Other"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:361
+msgid "Optional feedback..."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:364
+msgid "Confirm cancellation"
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:382
+msgid "Security check failed. Please try again."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:389
+msgid "You do not have permission to manage this subscription."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:401
+msgid "You have reached the maximum number of pauses allowed for this subscription."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:414
+msgid "Subscription paused by customer."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:415
+msgid "Your subscription has been paused."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:420
+msgid "Customer skipped next renewal cycle."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:421
+msgid "Your next renewal date has been skipped forward by one cycle."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:443
+msgid "Customer updated saved payment token."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:444
+msgid "Payment method updated."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:464
+msgid "Customer updated shipping address."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:465
+msgid "Address updated successfully."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:473
+msgid "Subscription resumed by customer."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:474
+msgid "Your subscription is active again."
+msgstr ""
+
+#. translators: %s: cancel reason code
+#: Customer/MyAccountEndpoints.php:501
+#, php-format
+msgid "Cancelled by customer (reason: %s)."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:507
+msgid "Your subscription has been cancelled."
+msgstr ""
+
+#: Customer/PrivacyHandler.php:93
+msgid "Subscription ID"
+msgstr ""
+
+#: Customer/PrivacyHandler.php:105
+msgid "Created (UTC)"
+msgstr ""
+
+#: Domain/SubscriptionStatus.php:139
+msgid "Pending"
+msgstr ""
+
+#: Domain/SubscriptionStatus.php:142
+msgid "Paused"
+msgstr ""
+
+#: Domain/SubscriptionStatus.php:143
+msgid "On Hold"
+msgstr ""
+
+#: Domain/SubscriptionStatus.php:144
+msgid "Pending Cancellation"
+msgstr ""
+
+#: Domain/SubscriptionStatus.php:145
+msgid "Cancelled"
+msgstr ""
+
+#: Domain/SubscriptionStatus.php:146
+msgid "Expired"
+msgstr ""
+
+#. translators: 1: site name, 2: subscription ID
+#: Emails/EmailDispatcher.php:43
+#, php-format
+msgid "[%1$s] Your subscription #%2$d is active"
+msgstr ""
+
+#. translators: %d: subscription ID
+#: Emails/EmailDispatcher.php:51
+#, php-format
+msgid "Thank you! Your subscription #%d is now active."
+msgstr ""
+
+#: Emails/EmailDispatcher.php:56
+msgid "Subscription Activated"
+msgstr ""
+
+#. translators: 1: site name, 2: order number
+#: Emails/EmailDispatcher.php:73
+#, php-format
+msgid "[%1$s] Renewal payment received — Order #%2$s"
+msgstr ""
+
+#. translators: 1: subscription ID, 2: formatted total
+#: Emails/EmailDispatcher.php:81
+#, php-format
+msgid "Your renewal payment of %2$s for subscription #%1$d has been processed."
+msgstr ""
+
+#: Emails/EmailDispatcher.php:87
+msgid "Renewal Payment Received"
+msgstr ""
+
+#. translators: 1: site name, 2: subscription ID
+#: Emails/EmailDispatcher.php:107
+#, php-format
+msgid "[%1$s] Action required: payment needed for subscription #%2$d"
+msgstr ""
+
+#. translators: %d: subscription ID
+#: Emails/EmailDispatcher.php:115
+#, php-format
+msgid "We could not complete your renewal payment for subscription #%d."
+msgstr ""
+
+#: Emails/EmailDispatcher.php:119
+msgid "Complete payment now"
+msgstr ""
+
+#: Emails/EmailDispatcher.php:121
+msgid "Payment Action Required"
+msgstr ""
+
+#. translators: 1: site name, 2: subscription ID
+#: Emails/EmailDispatcher.php:138
+#, php-format
+msgid "[%1$s] Subscription #%2$d cancelled"
+msgstr ""
+
+#. translators: %d: subscription ID
+#: Emails/EmailDispatcher.php:146
+#, php-format
+msgid "Your subscription #%d has been cancelled and no further automatic renewals will be billed."
+msgstr ""
+
+#: Emails/EmailDispatcher.php:151
+msgid "Subscription Cancelled"
+msgstr ""
+
+#: Gateways/ManualDriver.php:34
+msgid "Awaiting manual subscription renewal payment from customer."
+msgstr ""
+
+#: Gateways/ManualDriver.php:41
+msgid "Manual renewal invoice generated; payment link sent to customer."
+msgstr ""
+
+#: Gateways/PayPalPaymentsDriver.php:50
+msgid "WooCommerce PayPal Payments is not active."
+msgstr ""
+
+#: Gateways/PayPalPaymentsDriver.php:74
+msgid "No PayPal vaulted payment token is attached to this subscription."
+msgstr ""
+
+#: Gateways/PayPalPaymentsDriver.php:93
+msgid "PayPal Payments vaulted renewal succeeded."
+msgstr ""
+
+#: Gateways/PayPalPaymentsDriver.php:125
+msgid "PayPal Vault capture requires an active vaulted token handler; renewal invoice sent to customer."
+msgstr ""
+
+#: Gateways/StripeDriver.php:59
+msgid "WooCommerce Stripe Gateway is inactive or unavailable."
+msgstr ""
+
+#: Gateways/StripeDriver.php:69
+msgid "No reusable Stripe payment token found for renewal."
+msgstr ""
+
+#: Gateways/StripeDriver.php:112
+msgid "Stripe declined renewal charge."
+msgstr ""
+
+#. translators: %s: Stripe PaymentIntent ID
+#: Gateways/StripeDriver.php:129
+#, php-format
+msgid "Stripe recurring charge succeeded (%s)."
+msgstr ""
+
+#. translators: %s: PaymentIntent status
+#: Gateways/StripeDriver.php:141
+#, php-format
+msgid "Stripe PaymentIntent returned non-final status: %s"
+msgstr ""
+
+#: Products/ProductAdminFields.php:59
+#: Products/ProductAdminFields.php:216
+msgid "Billing interval"
+msgstr ""
+
+#: Products/ProductAdminFields.php:67
+msgid "Bill every N periods (e.g. 2 for every 2 months)."
+msgstr ""
+
+#: Products/ProductAdminFields.php:74
+#: Products/ProductAdminFields.php:230
+msgid "Billing period"
+msgstr ""
+
+#: Products/ProductAdminFields.php:83
+msgid "Expire after (cycles)"
+msgstr ""
+
+#: Products/ProductAdminFields.php:91
+msgid "0 = Never expire (renew until cancelled)."
+msgstr ""
+
+#: Products/ProductAdminFields.php:98
+#: Products/ProductAdminFields.php:240
+msgid "Sign-up fee"
+msgstr ""
+
+#: Products/ProductAdminFields.php:108
+#: Products/ProductAdminFields.php:264
+msgid "Free trial length"
+msgstr ""
+
+#: Products/ProductAdminFields.php:121
+#: Products/ProductAdminFields.php:278
+msgid "Free trial unit"
+msgstr ""
+
+#: Products/ProductAdminFields.php:130
+msgid "Limit 1 per customer"
+msgstr ""
+
+#: Products/ProductAdminFields.php:131
+msgid "Prevent a customer from holding multiple active subscriptions to this product."
+msgstr ""
+
+#: Products/ProductAdminFields.php:139
+msgid "One-time shipping only"
+msgstr ""
+
+#: Products/ProductAdminFields.php:140
+msgid "Charge shipping on the initial order only ($0 shipping on automated renewals)."
+msgstr ""
+
+#: Products/ProductAdminFields.php:250
+msgid "Expire after cycles (0 = never)"
+msgstr ""
+
+#: Products/ProductAdminFields.php:346
+msgid "Day"
+msgstr ""
+
+#: Products/ProductAdminFields.php:347
+msgid "Week"
+msgstr ""
+
+#: Products/ProductAdminFields.php:348
+msgid "Month"
+msgstr ""
+
+#: Products/ProductAdminFields.php:349
+msgid "Year"
+msgstr ""
+
+#: Products/ProductTypeRegistrar.php:44
+msgid "VeloX Simple Subscription"
+msgstr ""
+
+#: Products/ProductTypeRegistrar.php:45
+msgid "VeloX Variable Subscription"
+msgstr ""
+
+#. translators: 1: trial length, 2: trial unit
+#: Products/ProductTypeRegistrar.php:175
+#, php-format
+msgid "%1$d-%2$s free trial"
+msgstr ""
+
+#. translators: %s: formatted sign-up fee
+#: Products/ProductTypeRegistrar.php:183
+#, php-format
+msgid "+ %s sign-up fee"
+msgstr ""
+
+#: Products/ProductTypeRegistrar.php:206
+msgid "day"
+msgstr ""
+
+#. translators: %d: number of days
+#: Products/ProductTypeRegistrar.php:208
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: Products/ProductTypeRegistrar.php:211
+msgid "week"
+msgstr ""
+
+#. translators: %d: number of weeks
+#: Products/ProductTypeRegistrar.php:213
+#, php-format
+msgid "%d week"
+msgid_plural "%d weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: Products/ProductTypeRegistrar.php:216
+msgid "year"
+msgstr ""
+
+#. translators: %d: number of years
+#: Products/ProductTypeRegistrar.php:218
+#, php-format
+msgid "%d year"
+msgid_plural "%d years"
+msgstr[0] ""
+msgstr[1] ""
+
+#: Products/ProductTypeRegistrar.php:222
+msgid "month"
+msgstr ""
+
+#. translators: %d: number of months
+#: Products/ProductTypeRegistrar.php:224
+#, php-format
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: Products/VariableSubscriptionProduct.php:37
+msgid "Select plan"
+msgstr ""
+
+#: Scheduler/RenewalProcessor.php:64
+msgid "Free trial period completed; subscription is now active."
+msgstr ""
+
+#: Scheduler/RenewalProcessor.php:80
+msgid "Skipped automated renewal charge because Staging Guard is active."
+msgstr ""
+
+#: Scheduler/RenewalProcessor.php:90
+msgid "Skipped concurrent renewal attempt because an active lock is held."
+msgstr ""
+
+#: Scheduler/RenewalProcessor.php:115
+msgid "Failed to create WooCommerce renewal order."
+msgstr ""
+
+#. translators: %s: order number
+#: Scheduler/RenewalProcessor.php:125
+#, php-format
+msgid "Created renewal Order #%s."
+msgstr ""
+
+#: Scheduler/RenewalProcessor.php:181
+msgid "Subscription automatically resumed after reaching maximum pause duration."
+msgstr ""
+
+#: Scheduler/RenewalProcessor.php:271
+msgid "Recurring Shipping"
+msgstr ""
+
+#: Scheduler/RenewalProcessor.php:328
+msgid "Renewal payment succeeded."
+msgstr ""
+
+#: Scheduler/RenewalProcessor.php:358
+msgid "Renewal payment failed."
+msgstr ""
+
+#: Scheduler/RenewalProcessor.php:392
+msgid "Subscription reached its configured billing length and expired."
+msgstr ""
+
+#: Scheduler/StagingGuard.php:89
+msgid "VeloX Subscriptions — Staging Mode Active:"
+msgstr ""
+
+#: Scheduler/StagingGuard.php:90
+msgid "Site URL changed since activation. Automatic recurring payment charges are paused to prevent double-charging live customers."
+msgstr ""
+
+#: Scheduler/StagingGuard.php:92
+msgid "This is my new live domain — Enable Billing"
+msgstr ""
+
+#: velox-subscriptions-for-woocommerce.php:124
+msgid "VeloX - Subscriptions for WooCommerce requires WooCommerce to be installed and active."
+msgstr ""
