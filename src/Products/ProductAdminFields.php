@@ -26,7 +26,7 @@ class ProductAdminFields {
 		add_action( 'woocommerce_variation_options_pricing', array( $this, 'render_variation_fields' ), 10, 3 );
 		add_action( 'woocommerce_save_product_variation', array( $this, 'save_variation_fields' ), 10, 2 );
 
-		add_action( 'admin_footer', array( $this, 'render_product_type_js' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_product_type_js' ), 20 );
 	}
 
 	/**
@@ -316,24 +316,43 @@ class ProductAdminFields {
 	}
 
 	/**
-	 * Ensure WooCommerce's pricing tab and variation panels reveal cleanly for VeloX product types.
+	 * Enqueue script to reveal WooCommerce's pricing tab and variation panels for VeloX product types.
+	 *
+	 * @param string $hook_suffix Current admin screen hook.
 	 */
-	public function render_product_type_js(): void {
-		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! $screen || 'product' !== $screen->id ) {
+	public function enqueue_product_type_js( string $hook_suffix ): void {
+		if ( 'post.php' !== $hook_suffix && 'post-new.php' !== $hook_suffix ) {
 			return;
 		}
-		?>
-		<script>
-		jQuery( function( $ ) {
-			$( '.product_data_tabs .general_tab, .options_group.pricing, .show_if_simple' )
-				.addClass( 'show_if_<?php echo esc_js( ProductTypeRegistrar::TYPE_SIMPLE ); ?>' );
-			$( '.variations_tab, .enable_variation' )
-				.addClass( 'show_if_<?php echo esc_js( ProductTypeRegistrar::TYPE_VARIABLE ); ?>' );
-			$( '#product-type' ).trigger( 'change' );
-		} );
-		</script>
-		<?php
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || 'product' !== $screen->post_type ) {
+			return;
+		}
+
+		$js_path = VELOX_SUB_PLUGIN_DIR . 'assets/js/product-admin.js';
+		$js_ver  = file_exists( $js_path ) ? (string) filemtime( $js_path ) : VELOX_SUB_VERSION;
+		$deps    = array( 'jquery' );
+		if ( wp_script_is( 'wc-admin-product-meta-boxes', 'registered' ) ) {
+			$deps[] = 'wc-admin-product-meta-boxes';
+		}
+
+		wp_enqueue_script(
+			'velox-sub-product-admin',
+			VELOX_SUB_PLUGIN_URL . 'assets/js/product-admin.js',
+			$deps,
+			$js_ver,
+			true
+		);
+
+		$types = array(
+			'simple'   => ProductTypeRegistrar::TYPE_SIMPLE,
+			'variable' => ProductTypeRegistrar::TYPE_VARIABLE,
+		);
+		wp_add_inline_script(
+			'velox-sub-product-admin',
+			'window.veloxSubProductTypes = ' . wp_json_encode( $types ) . ';',
+			'before'
+		);
 	}
 
 	/**

@@ -14,6 +14,7 @@ use VeloX\Subscriptions\Data\SubscriptionRepository;
 use VeloX\Subscriptions\Domain\BillingSchedule;
 use VeloX\Subscriptions\Domain\Money;
 use VeloX\Subscriptions\Domain\Subscription;
+use VeloX\Subscriptions\Domain\SubscriptionLifecycle;
 use VeloX\Subscriptions\Domain\SubscriptionStatus;
 use VeloX\Subscriptions\Products\ProductTypeRegistrar;
 use VeloX\Subscriptions\Scheduler\ActionSchedulerRunner;
@@ -35,28 +36,32 @@ class AdminMenu {
 	protected ActionSchedulerRunner $scheduler;
 	protected HealthMonitor $health_monitor;
 	protected MigrationImporter $importer;
+	protected SubscriptionLifecycle $lifecycle;
 
 	/**
 	 * Constructor.
 	 *
-	 * @param SubscriptionRepository $repository     Repository.
-	 * @param RenewalProcessor       $processor      Renewal processor.
-	 * @param ActionSchedulerRunner  $scheduler      Scheduler.
-	 * @param HealthMonitor          $health_monitor Health monitor.
-	 * @param MigrationImporter      $importer       Importer.
+	 * @param SubscriptionRepository     $repository     Repository.
+	 * @param RenewalProcessor           $processor      Renewal processor.
+	 * @param ActionSchedulerRunner      $scheduler      Scheduler.
+	 * @param HealthMonitor              $health_monitor Health monitor.
+	 * @param MigrationImporter          $importer       Importer.
+	 * @param SubscriptionLifecycle|null $lifecycle      Optional transition engine.
 	 */
 	public function __construct(
 		SubscriptionRepository $repository,
 		RenewalProcessor $processor,
 		ActionSchedulerRunner $scheduler,
 		HealthMonitor $health_monitor,
-		MigrationImporter $importer
+		MigrationImporter $importer,
+		?SubscriptionLifecycle $lifecycle = null
 	) {
 		$this->repository     = $repository;
 		$this->processor      = $processor;
 		$this->scheduler      = $scheduler;
 		$this->health_monitor = $health_monitor;
 		$this->importer       = $importer;
+		$this->lifecycle      = $lifecycle ?? new SubscriptionLifecycle( $repository, $scheduler );
 	}
 
 	/**
@@ -89,8 +94,15 @@ class AdminMenu {
 	 * @param string $hook_suffix Current admin screen hook.
 	 */
 	public function enqueue_assets( string $hook_suffix ): void {
-		if ( false === strpos( $hook_suffix, self::MENU_SLUG ) && 'post.php' !== $hook_suffix && 'post-new.php' !== $hook_suffix ) {
-			return;
+		$is_velox_page = false !== strpos( $hook_suffix, self::MENU_SLUG );
+		if ( ! $is_velox_page ) {
+			if ( 'post.php' !== $hook_suffix && 'post-new.php' !== $hook_suffix ) {
+				return;
+			}
+			$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+			if ( ! $screen || 'product' !== $screen->post_type ) {
+				return;
+			}
 		}
 		$css_path = VELOX_SUB_PLUGIN_DIR . 'assets/css/admin.css';
 		$css_ver  = file_exists( $css_path ) ? (string) filemtime( $css_path ) : VELOX_SUB_VERSION;
@@ -195,26 +207,8 @@ class AdminMenu {
 			$sub    = $this->repository->find( $sub_id );
 
 			if ( $sub instanceof Subscription ) {
-				if ( 'pause' === $op && SubscriptionStatus::can_pause( $sub->status ) ) {
-					$sub->status     = SubscriptionStatus::PAUSED;
-					$sub->paused_gmt = gmdate( 'Y-m-d H:i:s' );
-					$this->repository->update( $sub );
-					$this->scheduler->clear_subscription_events( $sub->id );
-					$this->repository->log_event( $sub->id, 'paused', __( 'Paused by store admin.', 'velox-subscriptions-for-woocommerce' ), 'admin' );
-				} elseif ( 'resume' === $op && SubscriptionStatus::can_resume( $sub->status ) ) {
-					$sub->status           = SubscriptionStatus::ACTIVE;
-					$sub->paused_gmt       = null;
-					$sub->next_payment_gmt = $sub->get_schedule()->calculate_next_payment_gmt( gmdate( 'Y-m-d H:i:s' ) );
-					$this->repository->update( $sub );
-					$this->scheduler->schedule_subscription_events( $sub );
-					$this->repository->log_event( $sub->id, 'resumed', __( 'Resumed by store admin.', 'velox-subscriptions-for-woocommerce' ), 'admin' );
-				} elseif ( 'cancel' === $op && SubscriptionStatus::can_cancel( $sub->status ) ) {
-					$sub->status           = SubscriptionStatus::CANCELLED;
-					$sub->cancelled_gmt    = gmdate( 'Y-m-d H:i:s' );
-					$sub->next_payment_gmt = null;
-					$this->repository->update( $sub );
-					$this->scheduler->clear_subscription_events( $sub->id );
-					$this->repository->log_event( $sub->id, 'cancelled', __( 'Cancelled by store admin.', 'velox-subscriptions-for-woocommerce' ), 'admin' );
+				if ( in_array( $op, array( 'pause', 'resume', 'cancel' ), true ) ) {
+					$this->lifecycle->transition( $sub, $op, 'admin', array( 'source' => 'admin' ) );
 				} elseif ( 'trigger_renewal' === $op ) {
 					$this->processor->process_renewal( $sub->id );
 				}

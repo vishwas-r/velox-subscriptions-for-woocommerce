@@ -20,6 +20,7 @@ use VeloX\Subscriptions\Checkout\OrderLifecycle;
 use VeloX\Subscriptions\Customer\MyAccountEndpoints;
 use VeloX\Subscriptions\Customer\PrivacyHandler;
 use VeloX\Subscriptions\Data\SubscriptionRepository;
+use VeloX\Subscriptions\Domain\SubscriptionLifecycle;
 use VeloX\Subscriptions\Emails\EmailDispatcher;
 use VeloX\Subscriptions\Gateways\GatewayRegistry;
 use VeloX\Subscriptions\Gateways\PayPalPaymentsDriver;
@@ -41,6 +42,7 @@ class Plugin {
 	protected static ?self $instance = null;
 
 	public SubscriptionRepository $repository;
+	public SubscriptionLifecycle $lifecycle;
 	public GatewayRegistry $gateway_registry;
 	public ProductTypeRegistrar $product_types;
 	public ProductAdminFields $product_fields;
@@ -88,18 +90,19 @@ class Plugin {
 		$this->gateway_filter     = new GatewayFilter( $this->cart_engine, $this->gateway_registry );
 		$this->renewal_processor  = new RenewalProcessor( $this->repository, $this->gateway_registry );
 		$this->scheduler          = new ActionSchedulerRunner();
+		$this->lifecycle          = new SubscriptionLifecycle( $this->repository, $this->scheduler );
 		$this->renewal_processor->set_scheduler( $this->scheduler );
 		$this->staging_guard      = new StagingGuard();
 		$this->health_monitor     = new HealthMonitor( $this->repository, $this->renewal_processor );
 		$this->order_lifecycle    = new OrderLifecycle( $this->cart_engine, $this->repository, $this->gateway_registry, $this->scheduler );
-		$this->my_account         = new MyAccountEndpoints( $this->repository, $this->scheduler, $this->renewal_processor );
+		$this->my_account         = new MyAccountEndpoints( $this->repository, $this->scheduler, $this->renewal_processor, $this->lifecycle );
 		$this->privacy_handler    = new PrivacyHandler( $this->repository );
 		$this->email_dispatcher   = new EmailDispatcher();
-		$this->rest_controller    = new RestSubscriptionsController( $this->repository, $this->scheduler );
+		$this->rest_controller    = new RestSubscriptionsController( $this->repository, $this->scheduler, $this->lifecycle );
 		$this->webhook_manager    = new WebhookManager( $this->repository );
 		$this->plan_block         = new PlanPricingBlock();
 		$this->importer           = new MigrationImporter( $this->repository, $this->scheduler );
-		$this->admin_menu         = new AdminMenu( $this->repository, $this->renewal_processor, $this->scheduler, $this->health_monitor, $this->importer );
+		$this->admin_menu         = new AdminMenu( $this->repository, $this->renewal_processor, $this->scheduler, $this->health_monitor, $this->importer, $this->lifecycle );
 	}
 
 	/**

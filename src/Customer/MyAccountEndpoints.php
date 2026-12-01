@@ -11,6 +11,7 @@ namespace VeloX\Subscriptions\Customer;
 use VeloX\Subscriptions\Data\SubscriptionRepository;
 use VeloX\Subscriptions\Domain\Money;
 use VeloX\Subscriptions\Domain\Subscription;
+use VeloX\Subscriptions\Domain\SubscriptionLifecycle;
 use VeloX\Subscriptions\Domain\SubscriptionStatus;
 use VeloX\Subscriptions\Products\ProductTypeRegistrar;
 use VeloX\Subscriptions\Scheduler\ActionSchedulerRunner;
@@ -29,22 +30,26 @@ class MyAccountEndpoints {
 	protected SubscriptionRepository $repository;
 	protected ActionSchedulerRunner $scheduler;
 	protected RenewalProcessor $processor;
+	protected SubscriptionLifecycle $lifecycle;
 
 	/**
 	 * Constructor.
 	 *
-	 * @param SubscriptionRepository $repository Repository.
-	 * @param ActionSchedulerRunner  $scheduler  Scheduler.
-	 * @param RenewalProcessor       $processor  Renewal processor.
+	 * @param SubscriptionRepository     $repository Repository.
+	 * @param ActionSchedulerRunner      $scheduler  Scheduler.
+	 * @param RenewalProcessor           $processor  Renewal processor.
+	 * @param SubscriptionLifecycle|null $lifecycle  Optional transition engine.
 	 */
 	public function __construct(
 		SubscriptionRepository $repository,
 		ActionSchedulerRunner $scheduler,
-		RenewalProcessor $processor
+		RenewalProcessor $processor,
+		?SubscriptionLifecycle $lifecycle = null
 	) {
 		$this->repository = $repository;
 		$this->scheduler  = $scheduler;
 		$this->processor  = $processor;
+		$this->lifecycle  = $lifecycle ?? new SubscriptionLifecycle( $repository, $scheduler );
 	}
 
 	/**
@@ -184,10 +189,10 @@ class MyAccountEndpoints {
 			return;
 		}
 
-		$view_url = wc_get_endpoint_url( self::ENDPOINT_VIEW, (string) $sub->id, wc_get_page_permalink( 'myaccount' ) );
-		$settings = get_option( 'velox_sub_settings', array() );
-		$allow_pause  = ! isset( $settings['customer_can_pause'] ) || ! empty( $settings['customer_can_pause'] );
-		$allow_cancel = ! isset( $settings['customer_can_cancel'] ) || ! empty( $settings['customer_can_cancel'] );
+		$view_url     = wc_get_endpoint_url( self::ENDPOINT_VIEW, (string) $sub->id, wc_get_page_permalink( 'myaccount' ) );
+		$settings     = SubscriptionLifecycle::get_settings();
+		$allow_pause  = SubscriptionLifecycle::is_customer_pause_enabled( $settings );
+		$allow_cancel = SubscriptionLifecycle::is_customer_cancel_enabled( $settings );
 		?>
 		<div class="velox-sub-detail-card">
 			<h3>
@@ -391,34 +396,31 @@ class MyAccountEndpoints {
 		}
 
 		$action   = sanitize_key( wp_unslash( $_POST['velox_sub_action'] ) );
-		$settings = get_option( 'velox_sub_settings', array() );
 		$view_url = wc_get_endpoint_url( self::ENDPOINT_VIEW, (string) $sub->id, wc_get_page_permalink( 'myaccount' ) );
 
-		if ( 'pause' === $action && SubscriptionStatus::can_pause( $sub->status ) ) {
-			$max_pauses  = absint( $settings['max_pauses'] ?? 0 );
-			$pause_count = absint( $sub->meta['pause_count'] ?? 0 );
-			if ( $max_pauses > 0 && $pause_count >= $max_pauses ) {
-				wc_add_notice( __( 'You have reached the maximum number of pauses allowed for this subscription.', 'velox-subscriptions-for-woocommerce' ), 'error' );
-				wp_safe_redirect( $view_url );
-				exit;
+		if ( in_array( $action, array( 'pause', 'resume', 'cancel', 'skip_next' ), true ) ) {
+			$context = array( 'source' => 'customer' );
+			if ( 'cancel' === $action ) {
+				$context['reason']   = isset( $_POST['velox_sub_cancel_reason'] ) ? sanitize_key( wp_unslash( $_POST['velox_sub_cancel_reason'] ) ) : '';
+				$context['feedback'] = isset( $_POST['velox_sub_cancel_feedback'] ) ? sanitize_textarea_field( wp_unslash( $_POST['velox_sub_cancel_feedback'] ) ) : '';
 			}
-			$sub->status              = SubscriptionStatus::PAUSED;
-			$sub->paused_gmt          = gmdate( 'Y-m-d H:i:s' );
-			$sub->meta['pause_count'] = $pause_count + 1;
-			$this->repository->update( $sub );
-			$this->scheduler->clear_subscription_events( $sub->id );
-			$max_days = absint( $settings['max_pause_days'] ?? 0 );
-			if ( $max_days > 0 ) {
-				$this->scheduler->schedule_auto_resume( $sub->id, $max_days );
+
+			$result = $this->lifecycle->transition( $sub, $action, 'customer', $context );
+			if ( is_wp_error( $result ) ) {
+				if ( 'velox_sub_cancel_intercepted' !== $result->get_error_code() ) {
+					wc_add_notice( $result->get_error_message(), 'error' );
+				}
+			} else {
+				$notices = array(
+					'pause'     => array( __( 'Your subscription has been paused.', 'velox-subscriptions-for-woocommerce' ), 'success' ),
+					'skip_next' => array( __( 'Your next renewal date has been skipped forward by one cycle.', 'velox-subscriptions-for-woocommerce' ), 'success' ),
+					'resume'    => array( __( 'Your subscription is active again.', 'velox-subscriptions-for-woocommerce' ), 'success' ),
+					'cancel'    => array( __( 'Your subscription has been cancelled.', 'velox-subscriptions-for-woocommerce' ), 'notice' ),
+				);
+				if ( isset( $notices[ $action ] ) ) {
+					wc_add_notice( $notices[ $action ][0], $notices[ $action ][1] );
+				}
 			}
-			$this->repository->log_event( $sub->id, 'paused', __( 'Subscription paused by customer.', 'velox-subscriptions-for-woocommerce' ), 'customer' );
-			wc_add_notice( __( 'Your subscription has been paused.', 'velox-subscriptions-for-woocommerce' ), 'success' );
-		} elseif ( 'skip_next' === $action && SubscriptionStatus::ACTIVE === $sub->status && ! empty( $sub->next_payment_gmt ) ) {
-			$sub->next_payment_gmt = $sub->get_schedule()->calculate_next_payment_gmt( $sub->next_payment_gmt );
-			$this->repository->update( $sub );
-			$this->scheduler->schedule_subscription_events( $sub );
-			$this->repository->log_event( $sub->id, 'skipped', __( 'Customer skipped next renewal cycle.', 'velox-subscriptions-for-woocommerce' ), 'customer' );
-			wc_add_notice( __( 'Your next renewal date has been skipped forward by one cycle.', 'velox-subscriptions-for-woocommerce' ), 'success' );
 		} elseif ( 'resubscribe' === $action && in_array( $sub->status, SubscriptionStatus::ended_statuses(), true ) && function_exists( 'WC' ) && WC()->cart ) {
 			WC()->cart->empty_cart();
 			foreach ( $sub->items as $item ) {
@@ -463,49 +465,6 @@ class MyAccountEndpoints {
 			}
 			$this->repository->log_event( $sub->id, 'address_updated', __( 'Customer updated shipping address.', 'velox-subscriptions-for-woocommerce' ), 'customer' );
 			wc_add_notice( __( 'Address updated successfully.', 'velox-subscriptions-for-woocommerce' ), 'success' );
-		} elseif ( 'resume' === $action && SubscriptionStatus::can_resume( $sub->status ) ) {
-			$now_gmt               = gmdate( 'Y-m-d H:i:s' );
-			$sub->status           = SubscriptionStatus::ACTIVE;
-			$sub->paused_gmt       = null;
-			$sub->next_payment_gmt = $sub->get_schedule()->calculate_next_payment_gmt( $now_gmt );
-			$this->repository->update( $sub );
-			$this->scheduler->schedule_subscription_events( $sub );
-			$this->repository->log_event( $sub->id, 'resumed', __( 'Subscription resumed by customer.', 'velox-subscriptions-for-woocommerce' ), 'customer' );
-			wc_add_notice( __( 'Your subscription is active again.', 'velox-subscriptions-for-woocommerce' ), 'success' );
-		} elseif ( 'cancel' === $action && SubscriptionStatus::can_cancel( $sub->status ) ) {
-			$reason   = isset( $_POST['velox_sub_cancel_reason'] ) ? sanitize_key( wp_unslash( $_POST['velox_sub_cancel_reason'] ) ) : '';
-			$feedback = isset( $_POST['velox_sub_cancel_feedback'] ) ? sanitize_textarea_field( wp_unslash( $_POST['velox_sub_cancel_feedback'] ) ) : '';
-
-			/**
-			 * Allow Pro CancellationSaver to intercept and present retention offer before final cancellation.
-			 *
-			 * @param bool         $proceed  Whether to proceed with cancellation.
-			 * @param Subscription $sub      Subscription entity.
-			 * @param string       $reason   Selected cancel reason.
-			 * @param string       $feedback Customer feedback.
-			 */
-			$proceed = (bool) apply_filters( 'velox_sub_before_customer_cancel', true, $sub, $reason, $feedback );
-			if ( $proceed ) {
-				$sub->status           = SubscriptionStatus::CANCELLED;
-				$sub->cancelled_gmt    = gmdate( 'Y-m-d H:i:s' );
-				$sub->next_payment_gmt = null;
-				$sub->cancel_reason    = $reason;
-				$sub->cancel_feedback  = $feedback;
-				$this->repository->update( $sub );
-				$this->scheduler->clear_subscription_events( $sub->id );
-				$this->repository->log_event(
-					$sub->id,
-					'cancelled',
-					sprintf(
-						/* translators: %s: cancel reason code */
-						__( 'Cancelled by customer (reason: %s).', 'velox-subscriptions-for-woocommerce' ),
-						$reason ?: 'none'
-					),
-					'customer'
-				);
-				do_action( 'velox_sub_subscription_cancelled', $sub );
-				wc_add_notice( __( 'Your subscription has been cancelled.', 'velox-subscriptions-for-woocommerce' ), 'notice' );
-			}
 		} elseif ( 'early_renew' === $action ) {
 			$renewal_order = $this->processor->create_renewal_order( $sub );
 			if ( $renewal_order instanceof \WC_Order ) {

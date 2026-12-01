@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VeloX - Subscriptions for WooCommerce 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/velox-subscriptions-for-woocommerce\n"
-"POT-Creation-Date: 2026-11-30T06:30:34+00:00\n"
+"POT-Creation-Date: 2026-12-01T10:02:31+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -39,478 +39,466 @@ msgstr ""
 msgid "https://vishwas.me/"
 msgstr ""
 
-#: Admin/AdminMenu.php:78
-#: Admin/AdminMenu.php:79
-#: Admin/AdminMenu.php:287
-#: Admin/AdminMenu.php:290
+#: Admin/AdminMenu.php:83
+#: Admin/AdminMenu.php:84
+#: Admin/AdminMenu.php:281
+#: Admin/AdminMenu.php:284
 #: Customer/PrivacyHandler.php:46
 #: Customer/PrivacyHandler.php:60
 msgid "VeloX Subscriptions"
 msgstr ""
 
-#: Admin/AdminMenu.php:120
-#: Admin/AdminMenu.php:258
-#: Customer/MyAccountEndpoints.php:98
-#: Customer/MyAccountEndpoints.php:102
+#: Admin/AdminMenu.php:132
+#: Admin/AdminMenu.php:252
+#: Customer/MyAccountEndpoints.php:103
+#: Customer/MyAccountEndpoints.php:107
 #: Customer/PrivacyHandler.php:89
 msgid "Subscriptions"
 msgstr ""
 
-#: Admin/AdminMenu.php:133
+#: Admin/AdminMenu.php:145
 msgid "Unauthorized."
 msgstr ""
 
-#: Admin/AdminMenu.php:186
+#: Admin/AdminMenu.php:198
 msgid "Subscription schedule/details updated by admin."
 msgstr ""
 
-#: Admin/AdminMenu.php:203
-msgid "Paused by store admin."
-msgstr ""
-
-#: Admin/AdminMenu.php:210
-msgid "Resumed by store admin."
-msgstr ""
-
-#: Admin/AdminMenu.php:217
-msgid "Cancelled by store admin."
-msgstr ""
-
-#: Admin/AdminMenu.php:259
+#: Admin/AdminMenu.php:253
 msgid "Health & Simulator"
 msgstr ""
 
-#: Admin/AdminMenu.php:260
+#: Admin/AdminMenu.php:254
 msgid "Migration Tools"
 msgstr ""
 
-#: Admin/AdminMenu.php:261
+#: Admin/AdminMenu.php:255
 msgid "Settings"
 msgstr ""
 
-#: Admin/AdminMenu.php:293
+#: Admin/AdminMenu.php:287
 msgid "PRO"
 msgstr ""
 
-#: Admin/AdminMenu.php:295
+#: Admin/AdminMenu.php:289
 msgid "Free Core"
 msgstr ""
 
-#: Admin/AdminMenu.php:299
+#: Admin/AdminMenu.php:293
 msgid "Recurring billing engine, customer lifecycle management, Action Scheduler renewals & HPOS analytics."
 msgstr ""
 
-#: Admin/AdminMenu.php:306
+#: Admin/AdminMenu.php:300
 msgid "Staging Guard Active"
 msgstr ""
 
-#: Admin/AdminMenu.php:306
+#: Admin/AdminMenu.php:300
 msgid "Live Billing Engine"
 msgstr ""
 
-#: Admin/AdminMenu.php:311
+#: Admin/AdminMenu.php:305
 msgid "Create Subscription"
 msgstr ""
 
-#: Admin/AdminMenu.php:315
+#: Admin/AdminMenu.php:309
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: Admin/AdminMenu.php:321
+#: Admin/AdminMenu.php:315
 msgid "VeloX Subscriptions navigation"
 msgstr ""
 
-#: Admin/AdminMenu.php:365
+#: Admin/AdminMenu.php:359
 msgid "Settings saved."
 msgstr ""
 
-#: Admin/AdminMenu.php:367
+#: Admin/AdminMenu.php:361
 msgid "Subscription updated."
 msgstr ""
 
 #. translators: 1: imported count, 2: skipped count
-#: Admin/AdminMenu.php:374
+#: Admin/AdminMenu.php:368
 #, php-format
 msgid "Import finished: %1$d imported, %2$d skipped."
 msgstr ""
 
 #. translators: %d: converted products count
-#: Admin/AdminMenu.php:384
+#: Admin/AdminMenu.php:378
 #, php-format
 msgid "Converted %d legacy subscription products."
 msgstr ""
 
-#: Admin/AdminMenu.php:425
-#: Admin/AdminMenu.php:779
+#: Admin/AdminMenu.php:419
+#: Admin/AdminMenu.php:773
 #: Domain/SubscriptionStatus.php:141
 msgid "Active"
 msgstr ""
 
-#: Admin/AdminMenu.php:432
+#: Admin/AdminMenu.php:426
 #: Domain/SubscriptionStatus.php:140
 msgid "Trialing"
 msgstr ""
 
-#: Admin/AdminMenu.php:439
+#: Admin/AdminMenu.php:433
 msgid "On Hold / Paused"
 msgstr ""
 
-#: Admin/AdminMenu.php:446
+#: Admin/AdminMenu.php:440
 msgid "Est. MRR"
 msgstr ""
 
-#: Admin/AdminMenu.php:457
+#: Admin/AdminMenu.php:451
 msgid "Subscriptions Directory"
 msgstr ""
 
-#: Admin/AdminMenu.php:460
+#: Admin/AdminMenu.php:454
 msgid "Search, inspect billing schedules, or manage renewal lifecycles."
 msgstr ""
 
-#: Admin/AdminMenu.php:464
+#: Admin/AdminMenu.php:458
 msgid "Filter by status"
 msgstr ""
 
-#: Admin/AdminMenu.php:465
+#: Admin/AdminMenu.php:459
 msgid "All statuses"
 msgstr ""
 
-#: Admin/AdminMenu.php:472
+#: Admin/AdminMenu.php:466
 msgid "Search ID, order ID, gateway..."
 msgstr ""
 
-#: Admin/AdminMenu.php:473
+#: Admin/AdminMenu.php:467
 msgid "Filter"
 msgstr ""
 
-#: Admin/AdminMenu.php:476
+#: Admin/AdminMenu.php:470
 msgid "Reset"
 msgstr ""
 
-#: Admin/AdminMenu.php:486
+#: Admin/AdminMenu.php:480
 msgid "ID"
 msgstr ""
 
-#: Admin/AdminMenu.php:487
-#: Admin/AdminMenu.php:638
-#: Customer/MyAccountEndpoints.php:126
-#: Customer/MyAccountEndpoints.php:148
+#: Admin/AdminMenu.php:481
+#: Admin/AdminMenu.php:632
+#: Customer/MyAccountEndpoints.php:131
+#: Customer/MyAccountEndpoints.php:153
 #: Customer/PrivacyHandler.php:97
 msgid "Status"
 msgstr ""
 
-#: Admin/AdminMenu.php:488
+#: Admin/AdminMenu.php:482
 msgid "Items"
 msgstr ""
 
-#: Admin/AdminMenu.php:489
-#: Admin/AdminMenu.php:652
+#: Admin/AdminMenu.php:483
+#: Admin/AdminMenu.php:646
 #: Customer/PrivacyHandler.php:101
 msgid "Recurring Total"
 msgstr ""
 
-#: Admin/AdminMenu.php:490
+#: Admin/AdminMenu.php:484
 msgid "Next Billing (Local)"
 msgstr ""
 
-#: Admin/AdminMenu.php:491
+#: Admin/AdminMenu.php:485
 msgid "Gateway"
 msgstr ""
 
-#: Admin/AdminMenu.php:500
+#: Admin/AdminMenu.php:494
 msgid "No subscriptions found"
 msgstr ""
 
-#: Admin/AdminMenu.php:501
+#: Admin/AdminMenu.php:495
 msgid "Once customers subscribe to a recurring product—or you import or manually create one—subscriptions will appear here with live renewal schedules."
 msgstr ""
 
-#: Admin/AdminMenu.php:504
+#: Admin/AdminMenu.php:498
 msgid "Create Subscription Product"
 msgstr ""
 
-#: Admin/AdminMenu.php:508
+#: Admin/AdminMenu.php:502
 msgid "Manual Subscription Builder"
 msgstr ""
 
-#: Admin/AdminMenu.php:512
+#: Admin/AdminMenu.php:506
 msgid "Import Legacy Plans"
 msgstr ""
 
 #. translators: 1: current page, 2: total pages
-#: Admin/AdminMenu.php:546
+#: Admin/AdminMenu.php:540
 #, php-format
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: Admin/AdminMenu.php:555
+#: Admin/AdminMenu.php:549
 msgid "Previous"
 msgstr ""
 
-#: Admin/AdminMenu.php:558
+#: Admin/AdminMenu.php:552
 msgid "Next"
 msgstr ""
 
-#: Admin/AdminMenu.php:575
-#: Api/RestSubscriptionsController.php:150
-#: Api/RestSubscriptionsController.php:165
-#: Customer/MyAccountEndpoints.php:183
+#: Admin/AdminMenu.php:569
+#: Api/RestSubscriptionsController.php:190
+#: Api/RestSubscriptionsController.php:205
+#: Customer/MyAccountEndpoints.php:188
 msgid "Subscription not found."
 msgstr ""
 
-#: Admin/AdminMenu.php:584
+#: Admin/AdminMenu.php:578
 msgid "Back to Subscriptions"
 msgstr ""
 
 #. translators: 1: customer ID, 2: parent order ID, 3: completed cycles
-#: Admin/AdminMenu.php:601
+#: Admin/AdminMenu.php:595
 #, php-format
 msgid "Customer #%1$d · Parent Order #%2$d · %3$d Completed Cycles"
 msgstr ""
 
-#: Admin/AdminMenu.php:618
+#: Admin/AdminMenu.php:612
 msgid "Pause"
 msgstr ""
 
-#: Admin/AdminMenu.php:621
+#: Admin/AdminMenu.php:615
 msgid "Resume"
 msgstr ""
 
-#: Admin/AdminMenu.php:624
+#: Admin/AdminMenu.php:618
 msgid "Cancel"
 msgstr ""
 
-#: Admin/AdminMenu.php:626
+#: Admin/AdminMenu.php:620
 msgid "Process Renewal Now"
 msgstr ""
 
-#: Admin/AdminMenu.php:661
+#: Admin/AdminMenu.php:655
 msgid "Billing Cadence"
 msgstr ""
 
-#: Admin/AdminMenu.php:676
+#: Admin/AdminMenu.php:670
 msgid "Next Billing (UTC)"
 msgstr ""
 
-#: Admin/AdminMenu.php:684
+#: Admin/AdminMenu.php:678
 msgid "Expiration (UTC)"
 msgstr ""
 
-#: Admin/AdminMenu.php:693
+#: Admin/AdminMenu.php:687
 msgid "Manual Renewals Only"
 msgstr ""
 
-#: Admin/AdminMenu.php:694
+#: Admin/AdminMenu.php:688
 msgid "Send renewal invoice link instead of auto-charging stored tokens."
 msgstr ""
 
-#: Admin/AdminMenu.php:702
+#: Admin/AdminMenu.php:696
 msgid "Save Subscription Changes"
 msgstr ""
 
-#: Admin/AdminMenu.php:709
+#: Admin/AdminMenu.php:703
 msgid "Dry-Run Next Renewal Preview"
 msgstr ""
 
-#: Admin/AdminMenu.php:719
+#: Admin/AdminMenu.php:713
 msgid "Event Timeline"
 msgstr ""
 
-#: Admin/AdminMenu.php:724
+#: Admin/AdminMenu.php:718
 msgid "No events logged yet."
 msgstr ""
 
-#: Admin/AdminMenu.php:752
+#: Admin/AdminMenu.php:746
 msgid "Store & Scheduler Diagnostics"
 msgstr ""
 
-#: Admin/AdminMenu.php:753
+#: Admin/AdminMenu.php:747
 msgid "Live infrastructure verification for HPOS, Action Scheduler queues, and clone protection."
 msgstr ""
 
-#: Admin/AdminMenu.php:760
+#: Admin/AdminMenu.php:754
 msgid "Action Scheduler Available"
 msgstr ""
 
-#: Admin/AdminMenu.php:763
+#: Admin/AdminMenu.php:757
 msgid "Healthy & Ready"
 msgstr ""
 
-#: Admin/AdminMenu.php:763
+#: Admin/AdminMenu.php:757
 msgid "Missing"
 msgstr ""
 
-#: Admin/AdminMenu.php:768
+#: Admin/AdminMenu.php:762
 msgid "WooCommerce HPOS Storage"
 msgstr ""
 
-#: Admin/AdminMenu.php:771
+#: Admin/AdminMenu.php:765
 msgid "HPOS Enabled"
 msgstr ""
 
-#: Admin/AdminMenu.php:771
+#: Admin/AdminMenu.php:765
 msgid "Legacy CPT Compatible"
 msgstr ""
 
-#: Admin/AdminMenu.php:776
+#: Admin/AdminMenu.php:770
 msgid "WP-Cron Mode"
 msgstr ""
 
-#: Admin/AdminMenu.php:779
+#: Admin/AdminMenu.php:773
 msgid "DISABLE_WP_CRON = true (Ensure server cron runs)"
 msgstr ""
 
-#: Admin/AdminMenu.php:784
+#: Admin/AdminMenu.php:778
 msgid "Staging Double-Charge Guard"
 msgstr ""
 
-#: Admin/AdminMenu.php:787
+#: Admin/AdminMenu.php:781
 msgid "Staging Mode Active (Auto-charges paused)"
 msgstr ""
 
-#: Admin/AdminMenu.php:787
+#: Admin/AdminMenu.php:781
 msgid "Live Mode"
 msgstr ""
 
-#: Admin/AdminMenu.php:792
+#: Admin/AdminMenu.php:786
 msgid "Overdue Renewals (>15 min past due)"
 msgstr ""
 
-#: Admin/AdminMenu.php:811
-#: Admin/AdminMenu.php:821
+#: Admin/AdminMenu.php:805
+#: Admin/AdminMenu.php:815
 msgid "Import YITH Subscriptions"
 msgstr ""
 
-#: Admin/AdminMenu.php:812
+#: Admin/AdminMenu.php:806
 msgid "Safe, non-destructive customer subscription records import."
 msgstr ""
 
-#: Admin/AdminMenu.php:814
+#: Admin/AdminMenu.php:808
 msgid "Read-Only Source"
 msgstr ""
 
-#: Admin/AdminMenu.php:817
+#: Admin/AdminMenu.php:811
 msgid "Copies existing YITH WooCommerce Subscription records, next billing timestamps, and statuses into VeloX custom HPOS-ready tables without deleting or modifying your original YITH rows."
 msgstr ""
 
-#: Admin/AdminMenu.php:829
+#: Admin/AdminMenu.php:823
 msgid "Convert Legacy Product Plans"
 msgstr ""
 
-#: Admin/AdminMenu.php:830
+#: Admin/AdminMenu.php:824
 msgid "Migrate YITH & WP Swings product schedules in 1 click."
 msgstr ""
 
-#: Admin/AdminMenu.php:832
+#: Admin/AdminMenu.php:826
 msgid "Batch Converter"
 msgstr ""
 
-#: Admin/AdminMenu.php:835
+#: Admin/AdminMenu.php:829
 msgid "Maps billing periods, intervals, trials, and sign-up fees from YITH or WP Swings product metadata onto native VeloX subscription fields."
 msgstr ""
 
-#: Admin/AdminMenu.php:839
+#: Admin/AdminMenu.php:833
 msgid "Convert Legacy Subscription Products"
 msgstr ""
 
-#: Admin/AdminMenu.php:889
+#: Admin/AdminMenu.php:883
 msgid "Billing & Customer Self-Service"
 msgstr ""
 
-#: Admin/AdminMenu.php:890
+#: Admin/AdminMenu.php:884
 msgid "Control renewal modes and My Account subscriber actions."
 msgstr ""
 
-#: Admin/AdminMenu.php:897
+#: Admin/AdminMenu.php:891
 msgid "Allow Manual Renewals"
 msgstr ""
 
-#: Admin/AdminMenu.php:898
+#: Admin/AdminMenu.php:892
 msgid "Allow checkout via BACS, COD, or offline gateways with email invoice pay-links."
 msgstr ""
 
-#: Admin/AdminMenu.php:903
+#: Admin/AdminMenu.php:897
 msgid "Customer Pause & Resume"
 msgstr ""
 
-#: Admin/AdminMenu.php:904
+#: Admin/AdminMenu.php:898
 msgid "Let customers pause and reactivate active subscriptions from My Account."
 msgstr ""
 
-#: Admin/AdminMenu.php:909
+#: Admin/AdminMenu.php:903
 msgid "Customer Cancellation"
 msgstr ""
 
-#: Admin/AdminMenu.php:910
+#: Admin/AdminMenu.php:904
 msgid "Allow self-service subscription cancellations from the customer portal."
 msgstr ""
 
-#: Admin/AdminMenu.php:916
+#: Admin/AdminMenu.php:910
 msgid "Max Customer Pauses"
 msgstr ""
 
-#: Admin/AdminMenu.php:917
+#: Admin/AdminMenu.php:911
 msgid "Set 0 for unlimited customer pauses."
 msgstr ""
 
-#: Admin/AdminMenu.php:925
+#: Admin/AdminMenu.php:919
 msgid "Auto-Resume After Days"
 msgstr ""
 
-#: Admin/AdminMenu.php:926
+#: Admin/AdminMenu.php:920
 msgid "Automatically resume paused plans after N days (0 = manual resume)."
 msgstr ""
 
-#: Admin/AdminMenu.php:938
+#: Admin/AdminMenu.php:932
 msgid "Storefront, Stock & Watchdog"
 msgstr ""
 
-#: Admin/AdminMenu.php:939
+#: Admin/AdminMenu.php:933
 msgid "Inventory handling, CTA copy, queue recovery & uninstall behavior."
 msgstr ""
 
-#: Admin/AdminMenu.php:944
+#: Admin/AdminMenu.php:938
 msgid "Subscribe Button Text"
 msgstr ""
 
-#: Admin/AdminMenu.php:945
+#: Admin/AdminMenu.php:939
 #: Products/SimpleSubscriptionProduct.php:66
 msgid "Subscribe now"
 msgstr ""
 
-#: Admin/AdminMenu.php:946
+#: Admin/AdminMenu.php:940
 msgid "Customizes the Add to Cart label on subscription product pages."
 msgstr ""
 
-#: Admin/AdminMenu.php:951
+#: Admin/AdminMenu.php:945
 msgid "Reduce Product Stock on Renewals"
 msgstr ""
 
-#: Admin/AdminMenu.php:952
+#: Admin/AdminMenu.php:946
 msgid "Enable only for physical inventory items where every renewal ships stock."
 msgstr ""
 
-#: Admin/AdminMenu.php:957
+#: Admin/AdminMenu.php:951
 msgid "Auto-Repair Overdue Renewals"
 msgstr ""
 
-#: Admin/AdminMenu.php:958
+#: Admin/AdminMenu.php:952
 msgid "Automatically process up to 10 overdue subscriptions per hourly watchdog run."
 msgstr ""
 
-#: Admin/AdminMenu.php:963
+#: Admin/AdminMenu.php:957
 msgid "Delete Data on Uninstall"
 msgstr ""
 
-#: Admin/AdminMenu.php:964
+#: Admin/AdminMenu.php:958
 msgid "Remove VeloX custom tables and options when the plugin is deleted."
 msgstr ""
 
-#: Admin/AdminMenu.php:974
+#: Admin/AdminMenu.php:968
 msgid "Changes take effect immediately across checkout and Action Scheduler renewals."
 msgstr ""
 
-#: Admin/AdminMenu.php:975
+#: Admin/AdminMenu.php:969
 msgid "Save Settings"
 msgstr ""
 
@@ -522,26 +510,6 @@ msgstr ""
 #: Admin/MigrationImporter.php:113
 #, php-format
 msgid "Imported from YITH subscription #%d."
-msgstr ""
-
-#: Api/RestSubscriptionsController.php:175
-msgid "Paused via REST API."
-msgstr ""
-
-#: Api/RestSubscriptionsController.php:182
-msgid "Resumed via REST API."
-msgstr ""
-
-#: Api/RestSubscriptionsController.php:189
-msgid "Cancelled via REST API."
-msgstr ""
-
-#: Api/RestSubscriptionsController.php:195
-msgid "Next renewal cycle skipped via REST API."
-msgstr ""
-
-#: Api/RestSubscriptionsController.php:197
-msgid "Invalid subscription transition."
 msgstr ""
 
 #: Api/WebhookManager.php:95
@@ -592,7 +560,7 @@ msgstr ""
 
 #: Cart/CartEngine.php:267
 #: Cart/CartEngine.php:268
-#: Customer/MyAccountEndpoints.php:235
+#: Customer/MyAccountEndpoints.php:240
 msgid "Recurring total"
 msgstr ""
 
@@ -656,212 +624,190 @@ msgstr ""
 msgid "Pending subscription cancelled because parent order was cancelled."
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:118
+#: Customer/MyAccountEndpoints.php:123
 msgid "You have no subscriptions yet."
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:125
-#: Customer/MyAccountEndpoints.php:143
+#: Customer/MyAccountEndpoints.php:130
+#: Customer/MyAccountEndpoints.php:148
 msgid "Subscription"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:127
-#: Customer/MyAccountEndpoints.php:153
+#: Customer/MyAccountEndpoints.php:132
+#: Customer/MyAccountEndpoints.php:158
 msgid "Next Billing"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:128
-#: Customer/MyAccountEndpoints.php:156
+#: Customer/MyAccountEndpoints.php:133
+#: Customer/MyAccountEndpoints.php:161
 msgid "Total"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:129
-#: Customer/MyAccountEndpoints.php:160
+#: Customer/MyAccountEndpoints.php:134
+#: Customer/MyAccountEndpoints.php:165
 msgid "Actions"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:162
+#: Customer/MyAccountEndpoints.php:167
 msgid "Manage"
 msgstr ""
 
 #. translators: 1: subscription ID, 2: status label
-#: Customer/MyAccountEndpoints.php:198
+#: Customer/MyAccountEndpoints.php:203
 #, php-format
 msgid "Subscription #%1$d (%2$s)"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:209
+#: Customer/MyAccountEndpoints.php:214
 msgid "Recurring amount"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:216
+#: Customer/MyAccountEndpoints.php:221
 msgid "Payment method"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:222
+#: Customer/MyAccountEndpoints.php:227
 msgid "Next billing date"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:229
+#: Customer/MyAccountEndpoints.php:234
 msgid "Subscription items"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:233
+#: Customer/MyAccountEndpoints.php:238
 msgid "Product"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:234
+#: Customer/MyAccountEndpoints.php:239
 msgid "Quantity"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:255
+#: Customer/MyAccountEndpoints.php:260
 msgid "Pause subscription"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:264
+#: Customer/MyAccountEndpoints.php:269
 msgid "Resume subscription"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:273
+#: Customer/MyAccountEndpoints.php:278
 msgid "Renew now"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:282
+#: Customer/MyAccountEndpoints.php:287
 msgid "Skip next renewal"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:291
+#: Customer/MyAccountEndpoints.php:296
 msgid "Resubscribe (no sign-up fee)"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:308
+#: Customer/MyAccountEndpoints.php:313
 msgid "Update payment method"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:316
+#: Customer/MyAccountEndpoints.php:321
 msgid "Save payment method"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:328
+#: Customer/MyAccountEndpoints.php:333
 msgid "Update shipping & billing address"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:330
+#: Customer/MyAccountEndpoints.php:335
 msgid "Street address"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:331
+#: Customer/MyAccountEndpoints.php:336
 msgid "City"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:332
+#: Customer/MyAccountEndpoints.php:337
 msgid "Postal code"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:337
+#: Customer/MyAccountEndpoints.php:342
 msgid "Apply address update to all my active subscriptions"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:340
+#: Customer/MyAccountEndpoints.php:345
 msgid "Update address"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:349
+#: Customer/MyAccountEndpoints.php:354
 msgid "Cancel subscription"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:351
+#: Customer/MyAccountEndpoints.php:356
 msgid "Help us improve — why are you cancelling?"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:353
+#: Customer/MyAccountEndpoints.php:358
 msgid "Too expensive"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:354
+#: Customer/MyAccountEndpoints.php:359
 msgid "No longer needed"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:355
+#: Customer/MyAccountEndpoints.php:360
 msgid "Switching to another product"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:356
+#: Customer/MyAccountEndpoints.php:361
 msgid "Only need a temporary break"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:357
+#: Customer/MyAccountEndpoints.php:362
 msgid "Other"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:361
+#: Customer/MyAccountEndpoints.php:366
 msgid "Optional feedback..."
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:364
+#: Customer/MyAccountEndpoints.php:369
 msgid "Confirm cancellation"
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:382
+#: Customer/MyAccountEndpoints.php:387
 msgid "Security check failed. Please try again."
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:389
+#: Customer/MyAccountEndpoints.php:394
 msgid "You do not have permission to manage this subscription."
-msgstr ""
-
-#: Customer/MyAccountEndpoints.php:401
-msgid "You have reached the maximum number of pauses allowed for this subscription."
-msgstr ""
-
-#: Customer/MyAccountEndpoints.php:414
-msgid "Subscription paused by customer."
 msgstr ""
 
 #: Customer/MyAccountEndpoints.php:415
 msgid "Your subscription has been paused."
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:420
-msgid "Customer skipped next renewal cycle."
-msgstr ""
-
-#: Customer/MyAccountEndpoints.php:421
+#: Customer/MyAccountEndpoints.php:416
 msgid "Your next renewal date has been skipped forward by one cycle."
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:443
-msgid "Customer updated saved payment token."
-msgstr ""
-
-#: Customer/MyAccountEndpoints.php:444
-msgid "Payment method updated."
-msgstr ""
-
-#: Customer/MyAccountEndpoints.php:464
-msgid "Customer updated shipping address."
-msgstr ""
-
-#: Customer/MyAccountEndpoints.php:465
-msgid "Address updated successfully."
-msgstr ""
-
-#: Customer/MyAccountEndpoints.php:473
-msgid "Subscription resumed by customer."
-msgstr ""
-
-#: Customer/MyAccountEndpoints.php:474
+#: Customer/MyAccountEndpoints.php:417
 msgid "Your subscription is active again."
 msgstr ""
 
-#. translators: %s: cancel reason code
-#: Customer/MyAccountEndpoints.php:501
-#, php-format
-msgid "Cancelled by customer (reason: %s)."
+#: Customer/MyAccountEndpoints.php:418
+msgid "Your subscription has been cancelled."
 msgstr ""
 
-#: Customer/MyAccountEndpoints.php:507
-msgid "Your subscription has been cancelled."
+#: Customer/MyAccountEndpoints.php:445
+msgid "Customer updated saved payment token."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:446
+msgid "Payment method updated."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:466
+msgid "Customer updated shipping address."
+msgstr ""
+
+#: Customer/MyAccountEndpoints.php:467
+msgid "Address updated successfully."
 msgstr ""
 
 #: Customer/PrivacyHandler.php:93
@@ -870,6 +816,84 @@ msgstr ""
 
 #: Customer/PrivacyHandler.php:105
 msgid "Created (UTC)"
+msgstr ""
+
+#: Domain/SubscriptionLifecycle.php:83
+msgid "Customer pausing is disabled for this store."
+msgstr ""
+
+#: Domain/SubscriptionLifecycle.php:92
+msgid "You have reached the maximum number of pauses allowed for this subscription."
+msgstr ""
+
+#: Domain/SubscriptionLifecycle.php:100
+msgid "Customer pause and resume actions are disabled for this store."
+msgstr ""
+
+#: Domain/SubscriptionLifecycle.php:108
+msgid "Customer self-service cancellation is disabled for this store."
+msgstr ""
+
+#: Domain/SubscriptionLifecycle.php:151
+#: Domain/SubscriptionLifecycle.php:168
+#: Domain/SubscriptionLifecycle.php:215
+#: Domain/SubscriptionLifecycle.php:250
+#: Domain/SubscriptionLifecycle.php:320
+msgid "Invalid subscription transition."
+msgstr ""
+
+#: Domain/SubscriptionLifecycle.php:194
+msgid "Paused via REST API."
+msgstr ""
+
+#: Domain/SubscriptionLifecycle.php:195
+msgid "Subscription paused by customer."
+msgstr ""
+
+#: Domain/SubscriptionLifecycle.php:196
+msgid "Paused by store admin."
+msgstr ""
+
+#: Domain/SubscriptionLifecycle.php:229
+msgid "Resumed via REST API."
+msgstr ""
+
+#: Domain/SubscriptionLifecycle.php:230
+msgid "Subscription resumed by customer."
+msgstr ""
+
+#: Domain/SubscriptionLifecycle.php:231
+msgid "Resumed by store admin."
+msgstr ""
+
+#: Domain/SubscriptionLifecycle.php:271
+msgid "Cancellation was intercepted before completion."
+msgstr ""
+
+#: Domain/SubscriptionLifecycle.php:291
+msgid "Cancelled via REST API."
+msgstr ""
+
+#. translators: %s: cancel reason code
+#: Domain/SubscriptionLifecycle.php:295
+#, php-format
+msgid "Cancelled by customer (reason: %s)."
+msgstr ""
+
+#: Domain/SubscriptionLifecycle.php:299
+msgid "Cancelled by store admin."
+msgstr ""
+
+#: Domain/SubscriptionLifecycle.php:332
+msgid "Next renewal cycle skipped via REST API."
+msgstr ""
+
+#: Domain/SubscriptionLifecycle.php:333
+msgid "Customer skipped next renewal cycle."
+msgstr ""
+
+#: Domain/SubscriptionLifecycle.php:334
+msgid "Next renewal cycle skipped by store admin."
 msgstr ""
 
 #: Domain/SubscriptionStatus.php:139
@@ -1069,19 +1093,19 @@ msgstr ""
 msgid "Expire after cycles (0 = never)"
 msgstr ""
 
-#: Products/ProductAdminFields.php:346
+#: Products/ProductAdminFields.php:361
 msgid "Day"
 msgstr ""
 
-#: Products/ProductAdminFields.php:347
+#: Products/ProductAdminFields.php:362
 msgid "Week"
 msgstr ""
 
-#: Products/ProductAdminFields.php:348
+#: Products/ProductAdminFields.php:363
 msgid "Month"
 msgstr ""
 
-#: Products/ProductAdminFields.php:349
+#: Products/ProductAdminFields.php:364
 msgid "Year"
 msgstr ""
 
